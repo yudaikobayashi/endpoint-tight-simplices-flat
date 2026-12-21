@@ -1,0 +1,17 @@
+1. linearised alternative laws on all basis triples: failures = 0
+   x conj(y) + y conj(x) = 2<x,y> and conj(xy) = conj(y)conj(x) on basis pairs: failures = 0 (alternative + this involution => composition algebra of dim 8 = octonions)
+2. monomials of uv: 16  exponent failures for C(uv) = A(u)B(v): 0
+   monomials of u conj(v): 16  failures for A(u conj v) = C(u) conj(B v): 0
+   monomials of conj(u) v: 16  failures for B(conj(u) v) = conj(A u) C(v): 0
+   complex form of the product (complex coordinates x_r of x, y_q of y):
+     (xy)_0 = + x0*y0 - x1*conj(y1) - x2*conj(y2) - conj(x3)*y3
+     (xy)_1 = + x0*y1 + x1*conj(y0) + conj(x2)*y3 - x3*conj(y2)
+     (xy)_2 = + x0*y2 - conj(x1)*y3 + x2*conj(y0) + x3*conj(y1)
+     (xy)_3 = + conj(x0)*y3 + x1*y2 - x2*y1 + x3*y0
+3. number of +- classes: 12  zero vector among them: False
+4. w^2 = ['-1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0']  w^3 = ['-1', '0', '0', '0', '0', '0', '0', '0']
+   p0 o p0 == p0: True   tr p0 = 1
+   squared moduli of the 12 complex coordinates of p0: {Fraction(1, 36)} (= 1/36)
+5. exact <g p0, p0> for g != 1: {Fraction(11, 36)}   tight value (25-3)/(3*24) = 11/36
+numeric: max |p o p - p| = 1.1e-16, Gram off-diagonal in [0.3055555555555554, 0.3055555555555557] (11/36 = 0.3055555555555556), max |sum p - (25/3) e| = 3.6e-15
+wrote data/op2-25-points.csv

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "Tight simplices at the end of the gap are flat, with explicit simplices in HP^2 and OP^2"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+version: "1"
+date-released: 2026-12-22
+url: "https://github.com/yudaikobayashi/endpoint-tight-simplices-flat"
+abstract: "In every projective space FP^{d-1} (F = R, C, H, and OP^2), a tight simplex of D-d+1 points, D = d + m d(d-1)/2, is flat with respect to a unique Jordan frame; conversely flat regular simplices have at most D-d+1 points and are tight at equality. Closed forms are given for tight simplices of 13 points in HP^2 (a Z_13-orbit) and 25 points in OP^2 (a Z_5^2-orbit), and an explicit tight simplex of 27 points in OP^2 (tight projective 2-design) as the orbit of the non-toral Z_3^3 of F_4 through a fixed point of an element of order 13, with symmetry group 3^3:13. Exact verification scripts are included. Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed."
+license: CC-BY-4.0

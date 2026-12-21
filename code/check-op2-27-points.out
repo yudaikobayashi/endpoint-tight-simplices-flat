@@ -1,0 +1,27 @@
+non-commuting basis pairs: 0
+g^13 = 1: True   chi_0..chi_12 distinct up to sign: True
+grading violations: 0   distinct degrees: 27
+line through chi_0, chi_1: [0, 1, 3, 9]
+all 13 lines are translates of {0,1,3,9}: True
+products u_i o u_j, u_i o ubar_j (i != j) off the line through i, j: 0
+linearised Jordan identity ((ab)c)d+((bd)c)a+((da)c)b = (ab)(cd)+(bd)(ca)+(da)(cb): 531441 quadruples, 0 failures
+trace form tau((xy)z) = tau(x(yz)) failures: 0
+basis pairs (x,y), x,y != e, with an e-component in x o y: 26  all of the form (u_k, ubar_k) with coefficient 1: True  => tau(x o x) = 3 xi^2 + 6 sum |z_k|^2 > 0 on the real form
+non-associative: (u0 u0) u1 = ((0, -1), 1, ('v', 9))  vs  (u0 u1) u0 = ((0, 1), 2, ('v', 9))  different: True
+s: u_k -> u_{k+1} automorphism failures: 0
+psi: u_k -> w u_{3k} automorphism failures: 0
+grading maps u_k -> w^{<x,chi_k>} u_k, x in F_3^3, failures: 0
+S o S: all coefficients on ubar_k equal (1 - 3w) and nothing else: True
+S o conj(S) = {'e': (Fraction(13, 1), Fraction(0, 1))}
+u0 o u0 = ubar0, ubar0 o ubar0 = u0, u0 o ubar0 = e: True True True
+|1 - 3w|^2 = 13: True   1 - 3w^2 = 4 + 3w: True   351*13 = 4563   N(4+3w) = 13
+weight distribution of the code {(<x,chi_k>)_k}: {0: 1, 9: 26}
+exact Gram values <p_x,p_y>, x != y: {Fraction(4, 13)}   tight value (27-3)/(3*26) = 4/13
+each coordinate of sum_x p_x on u_k: sum_x w^{c_k(x)} = 0 since c_k takes each value 9 times: True
+numeric, cube root 0: |b|^2*117 = 1.000000000000001, max|p o p - p| = 2.2e-16, Gram off-diag in [0.307692307692307, 0.307692307692308] (4/13 = 0.307692307692308), max|sum - 9e| = 1.8e-15
+numeric, cube root 1: |b|^2*117 = 1.000000000000001, max|p o p - p| = 2.2e-16, Gram off-diag in [0.307692307692307, 0.307692307692308] (4/13 = 0.307692307692308), max|sum - 9e| = 1.8e-15
+numeric, cube root 2: |b|^2*117 = 1.000000000000000, max|p o p - p| = 2.2e-16, Gram off-diag in [0.307692307692307, 0.307692307692308] (4/13 = 0.307692307692308), max|sum - 9e| = 1.8e-15
+fixed points of s: pairwise inner products [0.0, -1e-15, 0.0]  max|sum - e| = 3.3e-17
+distinct values of T_ijk: 8  smallest gap between them: 0.00729
+order of the symmetry group of the 27-point simplex: 351  element orders: [(1, 1), (3, 26), (13, 324)]
+wrote data/op2-27-model-points.csv

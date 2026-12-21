@@ -1,0 +1,27 @@
+(a) sum_c U_{b_c} = (1-m/2) Id + (m/2) tr(.) e:
+  Herm_2(R): D=3, Jordan identity 1.4e-17, identity error 1.1e-16
+  Herm_3(R): D=6, Jordan identity 6.7e-16, identity error 1.1e-16
+  Herm_4(R): D=10, Jordan identity 4.4e-16, identity error 1.1e-16
+  Herm_2(C): D=4, Jordan identity 8.9e-16, identity error 2.2e-16
+  Herm_3(C): D=9, Jordan identity 7.1e-15, identity error 2.2e-16
+  Herm_4(C): D=16, Jordan identity 1.1e-14, identity error 2.2e-16
+  Herm_2(H): D=6, Jordan identity 4.4e-16, identity error 4.4e-16
+  Herm_3(H): D=15, Jordan identity 2.1e-14, identity error 4.4e-16
+  Herm_4(H): D=28, Jordan identity 1.2e-14, identity error 4.4e-16
+  Herm_3(O): D=27, Jordan identity 2.5e-14, identity error 4.4e-16
+(b) tight simplices with n < D - d + 1 (least squares from random starts):
+  CP^2: n=6, idempotent 1.1e-16, max|<p_i,p_j> - a^2| 8.3e-17, tight 1.1e-16 | sum M_a^2 - ((D-n)/d) e: 1.7e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: 0.8187180522/0.8187180522, 0.9939826518/0.9939826518 | min eig Q_M -1.2e-16
+  HP^2: n=10, idempotent 1.1e-16, max|<p_i,p_j> - a^2| 1.7e-16, tight 1.1e-16 | sum M_a^2 - ((D-n)/d) e: 6.7e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: 1.674810795/1.674810795, 17.97048418/17.97048418 | min eig Q_M -7.3e-17
+  HP^2: n=12, idempotent 1.1e-16, max|<p_i,p_j> - a^2| 1.1e-16, tight 4.4e-16 | sum M_a^2 - ((D-n)/d) e: 6.7e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: 1.158172061/1.158172061, 1.517823214/1.517823214 | min eig Q_M -1.2e-16
+  OP^2: n=20, idempotent 2.2e-16, max|<p_i,p_j> - a^2| 2.8e-16, tight 2.0e-16 | sum M_a^2 - ((D-n)/d) e: 8.9e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: 37.22698051/37.22698051, 11.8944357/11.8944357 | min eig Q_M -2.5e-16
+  OP^2: n=24, idempotent 2.2e-16, max|<p_i,p_j> - a^2| 3.3e-16, tight 8.9e-16 | sum M_a^2 - ((D-n)/d) e: 8.9e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: 2.698084846/2.698084846, 1.136400144/1.136400144 | min eig Q_M -9.9e-17
+(c) endpoint n = D - d + 1:
+  HP^2 closed form (Prop. C): n=13, idempotent 1.1e-16, max|<p_i,p_j> - a^2| 1.8e-15, tight 3.1e-15 | sum M_a^2 - ((D-n)/d) e: 3.3e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: 1.557228478e-32/0, -1.484368842e-33/0 | min eig Q_M -1.8e-17
+     endpoint: max |Q_M N| on M' = 7.1e-17; frame: max|f o f - f| 5.6e-16, Gram of frame - I 3.9e-16, sum - e 4.4e-16; max |<p_j,f_k> - 1/d| = 4.4e-16
+  OP^2 closed form (Prop. C): n=25, idempotent 1.7e-16, max|<p_i,p_j> - a^2| 1.7e-16, tight 3.6e-15 | sum M_a^2 - ((D-n)/d) e: 4.4e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: 6.02303487e-32/0, 1.842821398e-31/0 | min eig Q_M -2.3e-17
+     endpoint: max |Q_M N| on M' = 1.4e-16; frame: max|f o f - f| 6.1e-16, Gram of frame - I 6.1e-16, sum - e 6.7e-16; max |<p_j,f_k> - 1/d| = 3.9e-16
+  HP^2 random start: n=13, idempotent 2.2e-16, max|<p_i,p_j> - a^2| 2.2e-16, tight 1.1e-16 | sum M_a^2 - ((D-n)/d) e: 2.8e-16 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: -3.489137212e-16/0, -4.36206197e-16/0 | min eig Q_M -1.1e-16
+     endpoint: max |Q_M N| on M' = 1.2e-16; frame: max|f o f - f| 5.6e-16, Gram of frame - I 1.0e-15, sum - e 6.7e-16; max |<p_j,f_k> - 1/d| = 6.7e-16
+     max difference of sorted invariants <p_i o p_j, p_k> to the closed form: 0.045 (nonzero => not equivalent to Proposition C(1))
+  OP^2 random start: n=25, idempotent 2.8e-16, max|<p_i,p_j> - a^2| 3.9e-16, tight 2.8e-16 | sum M_a^2 - ((D-n)/d) e: 1.0e-15 | 2 sum <N,Q N> vs (D-n-d+1)/(d-1)|N|^2: -3.073251642e-17/0, -3.568654714e-18/0 | min eig Q_M -9.6e-18
+     endpoint: max |Q_M N| on M' = 3.3e-16; frame: max|f o f - f| 5.0e-16, Gram of frame - I 6.7e-16, sum - e 4.4e-16; max |<p_j,f_k> - 1/d| = 5.0e-16

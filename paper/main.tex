@@ -1,0 +1,481 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\setcounter{mainthm}{1}
+\newtheorem{mainprop}[mainthm]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ub}{\bar u}
+
+\title[Tight simplices at the end of the gap]{Tight simplices at the end of the gap are flat,\\ with explicit simplices in $\HH P^2$ and $\OO P^2$}
+\author{Yudai Kobayashi}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $D=d+m\binom d2$ be the dimension of the Jordan algebra of Hermitian $d\times d$ matrices over $F=\R,\C,\HH$ ($m=1,2,4$), or of $\Herm_3(\OO)$ ($d=3$, $m=8$).
+A tight simplex of $N<D$ points in $FP^{d-1}$ has $N\le D-d+1$; this gap theorem is due to van den Berg.
+We prove, uniformly in the Jordan-algebraic language, that every tight simplex with exactly $N=D-d+1$ points is flat with respect to a unique Jordan frame, and conversely that a flat regular simplex has at most $D-d+1$ points and is tight when it has exactly $D-d+1$.
+The proof is a commutator identity for the orthogonal complement of the span of the points.
+In particular every tight simplex of $13$ points in $\HH P^2$ and of $25$ points in $\OO P^2$ is flat.
+We give closed forms for such simplices, as orbits of $\Z_{13}$ and $\Z_5^2$, whose existence was previously known from computer-assisted proofs of Cohn, Kumar and Minton.
+We also give an explicit tight simplex of $27$ points in $\OO P^2$ (a tight projective $2$-design): it is the orbit of the non-toral subgroup $\Z_3^3$ of $F_4$ through a fixed point of an element of order $13$ of its normaliser, its points correspond to the words of the ternary simplex code $[13,3,9]$, and its symmetry group contains $3^3{:}13$.
+\end{abstract}
+
+\maketitle
+
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+\section{Introduction}
+
+Let $F$ be $\R$, $\C$ or the quaternions $\HH$ and $d\ge2$, or $F=\OO$ (octonions) and $d\in\{2,3\}$.
+Points of the projective space $FP^{d-1}$ are the primitive idempotents of the Euclidean Jordan algebra $V=\Herm_d(F)$, and for points $p,q$ the quantity $\ip pq=\tr(p\circ q)$ is the squared cosine of their distance; for $F\neq\OO$ and $p=xx^*$, $q=yy^*$ with unit vectors $x,y\in F^d$ it equals $|\ip xy|^2$.
+Put $m=\dim_\R F$ and
+\[
+D=\dim_\R V=d+m\binom d2 .
+\]
+Points $p_1,\dots,p_N$ form a \emph{tight simplex} if $\ip{p_i}{p_j}=\frac{N-d}{d(N-1)}$ for all $i\ne j$.
+This is the smallest possible value of $\max_{i\neq j}\ip{p_i}{p_j}$ (the simplex or Welch bound), and it is attained if and only if the $p_i$ are equiangular and $\sum_ip_i=\frac Nd\,e$; over $\R$ and $\C$ these are the equiangular tight frames.
+Since the points of a regular simplex are linearly independent, $N\le D$ (Gerzon's bound).
+
+Cohn, Kumar and Minton~\cite{CKM16} studied which $N$ occur. In $\HH P^2$ ($D=15$) they proved existence for $N\le13$ and $N=15$, and in $\OO P^2$ ($D=27$) for $N\le 25$ and $N=27$, the cases $N=13,15$ in $\HH P^2$ and $N=25,27$ in $\OO P^2$ by computer-assisted arguments~\cite[Thms.~4.9, 4.12, 5.6, 5.9]{CKM16}.
+They conjectured that there is no tight simplex of $14$ points in $\HH P^2$ and none of $26$ points in $\OO P^2$~\cite[Conj.~4.13, 5.10]{CKM16}.
+Van den Berg~\cite{vdB26} proved both conjectures, uniformly: for all $F$ above, there is no tight simplex with $D-d+2\le N<D$.
+For $F=\C$ this gap is due to Fickus, Jasper and Mixon~\cite{FJM26}, and in~\cite{Kob26} we showed (Theorem~A there) that at the endpoint $N=d^2-d+1$ every complex equiangular tight frame is \emph{flat}: in a suitable orthonormal basis all its vectors have entries of modulus $1/\sqrt d$.
+
+The proof of Theorem~A of~\cite{Kob26} is Jordan-algebraic in disguise.
+Here we write it in that form; it then covers all $F$, including $\OO$.
+A \emph{Jordan frame} is a set $c_1,\dots,c_d$ of pairwise orthogonal primitive idempotents with $\sum c_k=e$ (for $F\ne\OO$: $c_k=u_ku_k^*$ for an orthonormal basis $(u_k)$ of $F^d$); a set of points is \emph{flat} with respect to it if $\ip{p_j}{c_k}=\frac1d$ for all $j,k$ (for $F\ne\OO$: all coordinates of the unit vectors $x_j$ in the basis $(u_k)$ have modulus $1/\sqrt d$).
+
+\begin{mainthm}\label{thm:B}
+Let $V$ be a simple Euclidean Jordan algebra of rank $d\ge2$, Peirce constant $m$ and dimension $D=d+m\binom d2$, and let $p_1,\dots,p_N$ be a tight simplex of distinct points ($N\ge2$) with $N<D$. Let $\M$ be the orthogonal complement of $\operatorname{span}\{p_j\}$ and $M_1,\dots,M_r$ an orthonormal basis of $\M$.
+\begin{enumerate}
+\item[(i)] For every $N_0\in\M$,
+\[
+2\sum_{a=1}^r\ip{N_0}{Q_{M_a}N_0}=\frac{D-N-d+1}{d-1}\,|N_0|^2,
+\qquad Q_x:=L_{x^2}-L_x^2\ \ge0 .
+\]
+For $V=\Herm_d(F)$, $F=\R,\C,\HH$, the left side is $\frac12\sum_a\|[M_a,N_0]\|^2$.
+\item[(ii)] Consequently $N\le D-d+1$.
+\item[(iii)] If $N=D-d+1$, then $\M\oplus\R e$ is the span of a Jordan frame $c_1,\dots,c_d$, and the simplex is flat with respect to it. This Jordan frame is the only one with respect to which the simplex is flat.
+\item[(iv)] Conversely, let $p_1,\dots,p_N$ be distinct points with $\ip{p_i}{p_j}$ the same for all $i\ne j$, flat with respect to some Jordan frame. Then $N\le D-d+1$, and if $N=D-d+1$ the simplex is tight.
+\end{enumerate}
+\end{mainthm}
+
+Part (ii) is van den Berg's theorem~\cite{vdB26}; (i) gives a second proof.
+For $F=\C$, (i)--(iii) are Theorem~2 and Theorem~A of~\cite{Kob26}.
+The bound in (iv) is known over $\R$ and $\C$: see Fickus, Jasper, Mixon and Peterson~\cite[Sec.~5.1, Thm.~5]{FJMP21}, who attribute the complex case to Sustik, Tropp, Dhillon and Heath~\cite{STDH07}; for $\C$ see also Godsil and Roy~\cite[Lemma~2.2]{GR09}.
+We did not find (iii), or the equality statement in (iv), for $F=\HH$ or $\OO$ in the literature.
+By (iii), every tight simplex of $13$ points in $\HH P^2$, of $25$ points in $\OO P^2$, of $2d^2-2d+1$ points in $\HH P^{d-1}$ and of $\binom d2+1$ points in $\R P^{d-1}$ is flat.
+(Over $\R$ the case $N=\binom d2+1$ only occurs for $d=3,6$: here the squared angle is $\frac{d-2}{d^2}$, and $\frac{d^2}{d-2}$ must be an odd square by the integrality condition for real equiangular tight frames with $N\ne2d$~\cite{STDH07}; this forces $d\in\{3,6\}$, i.e.\ the $4$ diagonals of the cube and the $16$ lines in $\R^6$.)
+
+The second aim is explicit constructions.
+CKM write that algebraic constructions of their simplices seem out of reach, and Nasmith~\cite[Sec.~1]{Nas22} notes that the tight $2$-design in $\OO P^2$ has been proven to exist without an explicit construction.
+Theorem~\ref{thm:B} says where to look at $N=D-d+1$: flat points.
+A finite abelian group of automorphisms fixing a Jordan frame then gives closed forms (Lemma~\ref{lem:orbit}).
+
+\begin{mainprop}\label{prop:C}
+\begin{enumerate}
+\item[(1)] With $\theta=2\pi/13$ and $(g_1,g_2,g_3)=(1,3,9)$, the $13$ unit vectors
+\[
+x_t=\tfrac1{\sqrt3}\big(e^{\,\mathbf i\,g_1\theta t},\,e^{\,\mathbf j\,g_2\theta t},\,e^{\,\mathbf k\,g_3\theta t}\big)\in\HH^3,\qquad t\in\Z_{13},
+\]
+span a tight simplex of $13$ points in $\HH P^2$, flat with respect to the standard basis.
+Here $(1,3,9)=\frac12(d_a+d_b-d_c-d_e)$ for the three splittings of the planar difference set $\{0,1,3,9\}\subset\Z_{13}$ into two pairs.
+\item[(2)] The $25$ points $p_{s,t}\in\Herm_3(\OO)$, $(s,t)\in\Z_5^2$, of~\eqref{eq:25} form a tight simplex in $\OO P^2$, flat with respect to the diagonal Jordan frame. They are the orbit of a subgroup $\Z_5^2$ of a maximal torus of $\Aut(\Herm_3(\OO))=F_4$.
+\end{enumerate}
+\end{mainprop}
+
+For $N=D$ the analogous construction uses a group that fixes no Jordan frame.
+
+\begin{mainthm}\label{thm:D}
+There is an elementary abelian subgroup $G\cong\Z_3^3$ of $F_4=\Aut(\Herm_3(\OO))$ with $\Herm_3(\OO)^G=\R e$, and an automorphism $s$ of order $13$ normalising $G$, such that $s$ has exactly three fixed points in $\OO P^2$, and for each of them, $p$, the orbit $Gp$ is a tight simplex of $27$ points in $\OO P^2$ (a tight projective $2$-design) invariant under $G\rtimes\langle s\rangle\cong3^3{:}13$.
+In the explicit model of Section~\ref{sec:D}, the points are
+\[
+p_x=\tfrac13e+\sum_{k\in\Z_{13}}\big(b\,\omega^{c_k(x)}u_k+\cj b\,\omega^{-c_k(x)}\ub_k\big),\qquad x\in\F_3^3,
+\]
+where $\omega=e^{2\pi i/3}$, $c(x)=(c_k(x))_k$ runs over the ternary simplex code $[13,3,9]$, and $b^3=\frac{4+3\omega}{4563}$ ($4+3\omega$ is a prime of $\Z[\omega]$ of norm $13$, and $4563=3^3\cdot13^2$).
+The three choices of the cube root are permuted by an automorphism.
+\end{mainthm}
+
+The mechanism is the octonionic analogue of a Weyl--Heisenberg covariant SIC in $\C^d$, an orbit of $G=\Z_d^2$ acting on $\Herm_d(\C)$ by its regular representation, with a fiducial point fixed by an element of the normaliser of $G$ (as in Zauner's conjecture).
+Lemma~\ref{lem:orbit} shows that the two sizes left open by the gap theorem, $D-d+1$ and $D$, are exactly the two extreme cases of this orbit construction: groups fixing a Jordan frame, and groups with $V^G=\R e$.
+
+All computations quoted below are reproduced by the scripts in the directory \texttt{code/} of the accompanying repository; the exact checks use integer and rational arithmetic only.
+
+\section{Euclidean Jordan algebras}\label{sec:setup}
+
+We use Faraut and Kor\'anyi~\cite{FK94}, Ch.~II--V.
+Let $V$ be a simple Euclidean Jordan algebra with identity $e$, rank $d$, trace $\tr$, inner product $\ip xy=\tr(x\circ y)$ and Peirce constant $m$; then $D=\dim V=d+m\binom d2$~\cite[Ch.~IV]{FK94}.
+By the Jordan--von Neumann--Wigner classification~\cite{JvNW34}, \cite[Ch.~V]{FK94}, $V$ is $\Herm_d(\R),\Herm_d(\C),\Herm_d(\HH)$ ($m=1,2,4$), $\Herm_3(\OO)$ ($d=3$, $m=8$), or a spin factor ($d=2$, $m=D-2$).
+Write $L_xy=x\circ y$, $U_x=2L_x^2-L_{x^2}$, $U_{x,y}=L_xL_y+L_yL_x-L_{x\circ y}$ (so $U_{x,x}=U_x$) and $Q_x=L_{x^2}-L_x^2$.
+All $L_x$ are self-adjoint.
+We use the following standard facts.
+
+\begin{enumerate}
+\item[(F1)] (Spectral theorem and Peirce decomposition.) Every $x$ is $x=\sum_{i=1}^d\lambda_ic_i$ for a Jordan frame $(c_i)$, and $V=\bigoplus_{i\le j}V_{ij}$ orthogonally, with $V_{ii}=\R c_i$, $\dim V_{ij}=m$ ($i<j$), and $L_x$ acting on $V_{ij}$ as $\frac{\lambda_i+\lambda_j}2$.
+If $f=\sum_{i\in I}c_i$, the Peirce $1$-space $V(f,1)=\bigoplus_{i\le j\in I}V_{ij}$ is a Euclidean Jordan algebra with identity $f$, and $V(f,1)\circ V(f',1)=0$ for orthogonal idempotents $f,f'$~\cite[Ch.~IV]{FK94}.
+\item[(F2)] For a primitive idempotent $p$, $U_p$ is the orthogonal projection onto $V(p,1)=\R p$, so $U_px=\ip px\,p$.
+\item[(F3)] $\Tr L_x=\frac Dd\tr x$ (from (F1): $\Tr L_x=\sum_i\lambda_i\big(1+m\frac{d-1}2\big)$).
+\end{enumerate}
+
+\begin{lemma}\label{lem:Q}
+$Q_x$ is positive semidefinite, and if $x=\sum_{i=1}^k\lambda_if_i$ with distinct $\lambda_i$ and orthogonal idempotents $f_i$ summing to $e$, then $\ker Q_x=\bigoplus_iV(f_i,1)$.
+For $V=\Herm_d(F)$ with $F$ associative, $\ip y{Q_xy}=\frac14\|[x,y]\|^2$.
+\end{lemma}
+
+\begin{proof}
+By (F1), refining the $f_i$ to a Jordan frame, $Q_x$ acts on $V_{ij}$ as $\frac{\lambda_i^2+\lambda_j^2}2-\big(\frac{\lambda_i+\lambda_j}2\big)^2=\frac{(\lambda_i-\lambda_j)^2}4$.
+For matrices, $Q_xy=\frac14(x^2y-2xyx+yx^2)=-\frac14[x,[x,y]]$, and $-\Re\tr(y[x,[x,y]])=-\Re\tr([y,x][x,y])=\|[x,y]\|^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:basis}
+For every orthonormal basis $(b_c)$ of $V$,
+\[
+\sum_cU_{b_c}=\big(1-\tfrac m2\big)\Id+\tfrac m2\,\tr(\cdot)\,e .
+\]
+\end{lemma}
+
+\begin{proof}
+By (F1), $\Tr L_x^2=\sum_i\lambda_i^2+\frac m4\sum_{i<j}(\lambda_i+\lambda_j)^2=\big(1+\frac{m(d-2)}4\big)|x|^2+\frac m4(\tr x)^2$; polarising,
+$\Tr(L_xL_y)=\big(1+\frac{m(d-2)}4\big)\ip xy+\frac m4\tr x\tr y$.
+Now $\ip{x}{\sum_cL_{b_c}^2y}=\sum_c\ip{L_xb_c}{L_yb_c}=\Tr(L_xL_y)$, and $\ip{\sum_cb_c^2}{x}=\sum_c\ip{b_c}{L_xb_c}=\Tr L_x=\frac Dd\tr x$ by (F3), so $\sum_cb_c^2=\frac Dde$.
+Hence $\sum_cU_{b_c}=2\sum_cL_{b_c}^2-\frac Dd\Id$, and $2+\frac{m(d-2)}2-\frac Dd=1-\frac m2$ because $\frac Dd=1+\frac{m(d-1)}2$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:B}
+
+Let $a^2=\frac{N-d}{d(N-1)}$ be the common value of $\ip{p_i}{p_j}$, $i\ne j$; $a^2<1$ as the points are distinct (and $N\ge d$ since $\sum p_j=\frac Nde$ has rank $d$).
+Let $\PP=\operatorname{span}\{p_j\}$, so $e\in\PP$ and $\M=\PP^\perp$ consists of traceless elements; $\dim\M=D-N$.
+Put $\beta=\frac1{1-a^2}$, $\gamma=\frac{a^2N}d$, and let $\Phi(x)=\sum_j\ip{p_j}xp_j$.
+
+\emph{Step 1 (the projection onto $\PP$).}
+The Gram matrix is $G=(1-a^2)I+a^2J$, and since $1+(N-1)a^2=\frac Nd$ one has $G^{-1}=\beta\big(I-\frac{a^2d}NJ\big)$.
+For an orthonormal basis $(q_c)$ of $\PP$ we have $\sum_cq_c\otimes q_c=\sum_{j,k}(G^{-1})_{jk}\,p_j\otimes p_k$, and since $(x,y)\mapsto U_{x,y}$ is bilinear,
+\[
+\sum_cU_{q_c}=\beta\Big[\sum_jU_{p_j}-\frac{a^2d}N\,U_{s}\Big],\qquad s=\sum_jp_j=\tfrac Nd\,e,\quad U_s=\big(\tfrac Nd\big)^2\Id .
+\]
+By (F2), $\sum_jU_{p_j}=\Phi$. Hence $\sum_cU_{q_c}=\beta\Phi-\beta\gamma\Id$, where
+$\beta\gamma=\frac{a^2}{1-a^2}\cdot\frac Nd=\frac{N-d}{N(d-1)}\cdot\frac Nd=\frac{N-d}{d(d-1)}$, using $1-a^2=\frac{N(d-1)}{d(N-1)}$.
+
+\emph{Step 2 (the identity on $\M$).}
+An orthonormal basis of $\M$ together with one of $\PP$ is one of $V$, so by Lemma~\ref{lem:basis} and Step~1
+\begin{equation}\label{eq:sumU}
+\sum_{a=1}^rU_{M_a}=\big(1-\tfrac m2+\beta\gamma\big)\Id+\tfrac m2\,\tr(\cdot)\,e-\beta\Phi .
+\end{equation}
+For $N_0\in\M$ we have $\Phi N_0=0$ and $\tr N_0=0$, so $\sum_aU_{M_a}N_0=(1-\frac m2+\beta\gamma)N_0$.
+For $e$ we have $\Phi e=\frac Nde$ and $U_xe=x^2$; since $\beta\frac Nd=\frac{N-1}{d-1}$ and $\frac{m(d-1)}2=\frac{D-d}d$,
+\[
+\sum_aM_a^2=\Big(1-\frac m2+\frac{N-d}{d(d-1)}+\frac{md}2-\frac{N-1}{d-1}\Big)e=\Big(\frac Dd-\frac Nd\Big)e=\frac{D-N}d\,e .
+\]
+
+\emph{Step 3 (part (i)).} Since $U_x=L_{x^2}-2Q_x$, we get $2\sum_aQ_{M_a}=L_{\sum_aM_a^2}-\sum_aU_{M_a}$, and for $N_0\in\M$
+\[
+2\sum_a\ip{N_0}{Q_{M_a}N_0}=\Big[\frac{D-N}d-1+\frac m2-\frac{N-d}{d(d-1)}\Big]|N_0|^2=\frac{D-N-d+1}{d-1}\,|N_0|^2 ;
+\]
+indeed, multiplying the bracket by $d(d-1)$ and using $m\frac{d(d-1)}2=D-d$ gives $(D-N)(d-1)-d(d-1)+(D-d)-(N-d)=d(D-N)-d(d-1)$.
+The matrix form follows from Lemma~\ref{lem:Q}.
+
+\emph{Step 4 (part (ii)).} If $N<D$ then $\M\ne0$; taking $N_0\ne0$ and using $Q_{M_a}\ge0$ gives $D-N-d+1\ge0$.
+
+\emph{Step 5 (part (iii)).}
+Let $N=D-d+1$. Then the right side of (i) vanishes, so $\ip{N_0}{Q_{M_a}N_0}=0$ and hence $Q_{M_a}N_0=0$ for all $a$ and all $N_0\in\M$.
+Every unit vector of $\M$ belongs to an orthonormal basis, so $Q_xy=0$ for all $x,y\in\M$.
+Since $Q_{x+te}=Q_x$ and $Q_xe=0$, also $Q_xy=0$ for all $x,y$ in $\M'=\M\oplus\R e$, which has dimension $d$.
+Choose $x_1\in\M'$ with the largest number $k$ of distinct eigenvalues, $x_1=\sum_{i=1}^k\lambda_if_i$.
+By Lemma~\ref{lem:Q}, every $y\in\M'$ lies in $\bigoplus_iV(f_i,1)$, $y=\sum_iy_i$ with $y_i\in V(f_i,1)$.
+If some $y_i$ were not a multiple of $f_i$, it would have two distinct eigenvalues in the Euclidean Jordan algebra $V(f_i,1)$; since the $V(f_i,1)$ are orthogonal subalgebras with $V(f_i,1)\circ V(f_j,1)=0$, the spectrum of $x_1+\varepsilon y=\sum_i(\lambda_if_i+\varepsilon y_i)$ is the union of the spectra of the summands in $V(f_i,1)$, and for small $\varepsilon>0$ it has more than $k$ elements, a contradiction.
+So $\M'\subseteq\operatorname{span}\{f_1,\dots,f_k\}$, and $d=\dim\M'\le k\le d$.
+Hence $k=d$, the $f_i$ are primitive (they form a Jordan frame $(c_i)$), and $\M'=\operatorname{span}\{c_i\}$.
+Since $\M'=\M\oplus\R e$ orthogonally, $c_i-\frac1de\in\M$, i.e.\ $\ip{p_j}{c_i}=\frac1d\tr p_j=\frac1d$.
+If the simplex is flat with respect to a Jordan frame $(c'_i)$, then $c'_i-\frac1de\perp p_j$ for all $j$, so $c_i'\in\M'$ and $\operatorname{span}\{c'_i\}=\M'$; the only primitive idempotents of the associative algebra $\M'\cong\R^d$ are the $c_i$, so $\{c'_i\}=\{c_i\}$.
+
+\emph{Step 6 (part (iv)).}
+If $\ip{p}{c_k}=\frac1d$ for all $k$, the Peirce decomposition with respect to $(c_k)$ gives $p\in\frac1de+V_{\rm off}$, $V_{\rm off}=\bigoplus_{k<l}V_{kl}$, an affine space $A$ of dimension $D-d$, and $|p-\frac1de|^2=1-\frac2d+\frac1d=1-\frac1d$.
+The Gram matrix of the $p_j$ is $(1-c)I+cJ$ with $c<1$, positive definite, so the $p_j$ are linearly and hence affinely independent: $N\le D-d+1$.
+If $N=D-d+1$ the $p_j$ span $A$ affinely. They lie on a sphere in $A$ centred at $\frac1de$, and, being a regular simplex, on a sphere centred at their centroid; the centre of a sphere through affinely spanning points is unique, so $\frac1N\sum p_j=\frac1de$.
+Then $\big|\sum_jp_j\big|^2=N+N(N-1)c=\frac{N^2}{d}$, so $c=\frac{N-d}{d(N-1)}$ and the simplex is tight. \qed
+
+\begin{remark}
+For $F=\C$, \eqref{eq:sumU} restricted to $\M$ is identity~$(\ast)$ of~\cite{Kob26}; there it was obtained from the symmetry of the fourth moments, while here (F2) is used, which also works for $\Herm_3(\OO)$.
+The numerical consistency checks of~(i), of $\sum_aM_a^2=\frac{D-N}de$ (for least-squares tight simplices with $N=6$ in $\C P^2$, $N=10,12$ in $\HH P^2$, $N=20,24$ in $\OO P^2$), and of~(iii) (for the closed forms below and for least-squares solutions with $N=13$ in $\HH P^2$ and $N=25$ in $\OO P^2$) are in \texttt{code/check-theorem-b.py}.
+\end{remark}
+
+\section{Group orbits and Proposition~\ref{prop:C}}\label{sec:C}
+
+\begin{lemma}\label{lem:orbit}
+Let $G\subset\Aut(V)$ be a finite abelian group and $p$ a primitive idempotent. Decompose $V_\C=\bigoplus_{\chi\in\widehat G}V_\chi$ into isotypic components, let $p_\chi$ be the components of $p$ and $\mu_\chi=\|p_\chi\|^2$ (Hermitian extension of $\ip\cdot\cdot$). Then $\ip{gp}p=\sum_\chi\mu_\chi\chi(g)$, and:
+\begin{enumerate}
+\item[(a)] $Gp$ is a regular simplex of $|G|$ distinct points if and only if $\mu_\chi$ takes the same value $\mu>0$ for all $\chi\ne1$; then $\ip{gp}p=\mu_1-\mu$ for $g\ne1$, and every nontrivial character occurs in $V$, so $|G|-1\le D-\dim V^G$.
+\item[(b)] $\sum_{g}gp=|G|\,\pi_{V^G}(p)$. Hence a regular orbit is tight if $V^G=\R e$, or if $V^G$ is the span of a Jordan frame and $p$ is flat with respect to it.
+\end{enumerate}
+In particular, a regular orbit of a group fixing a Jordan frame pointwise has at most $D-d+1$ points, and one of a group with $V^G=\R e$ at most $D$ points.
+\end{lemma}
+
+\begin{proof}
+$\ip{gp}p=\sum_\chi\ip{\chi(g)p_\chi}{p_\chi}$. If $\ip{gp}{p}=c<1$ for all $g\ne1$, Fourier inversion gives $\mu_\chi=\frac{1-c}{|G|}$ for $\chi\ne1$; conversely constant $\mu_\chi=\mu$ gives $\ip{gp}p=\mu_1+\mu\sum_{\chi\ne1}\chi(g)=\mu_1-\mu$.
+For (b), $\frac1{|G|}\sum_gg$ is the orthogonal projection onto $V^G$; if $V^G=\R e$ it maps $p$ to $\frac{\tr p}{d}e=\frac1de$, and if $V^G=\operatorname{span}\{c_k\}$ it maps $p$ to $\sum_k\ip p{c_k}c_k$.
+A group fixing a Jordan frame pointwise has $\dim V^G\ge d$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:C}(1)]
+Let $\phi_k=g_k\theta\tau$ with $\tau=t-s\ne0$. Since $\mathbf i,\mathbf j,\mathbf k$ are orthonormal imaginary units,
+\begin{align*}
+|\ip{x_s}{x_t}|^2&=\tfrac19\Big|\sum_ke^{u_k\phi_k}\Big|^2=\tfrac19\Big[\Big(\sum_k\cos\phi_k\Big)^2+\sum_k\sin^2\phi_k\Big]\\
+&=\tfrac19\Big[3+\sum_{k<l}\big(\cos(\phi_k+\phi_l)+\cos(\phi_k-\phi_l)\big)\Big],
+\end{align*}
+with $(u_1,u_2,u_3)=(\mathbf i,\mathbf j,\mathbf k)$.
+The $12$ numbers $\pm g_k\pm g_l$ ($k<l$) are $\pm4,\pm2,\pm10,\pm8,\pm12,\pm6$, i.e.\ every nonzero residue modulo $13$ exactly once. Hence the sum equals $\frac12\sum_{y\ne0}\cos(2\pi y\tau/13)=-\frac12$, and $|\ip{x_s}{x_t}|^2=\frac{5}{18}=\frac{13-3}{3\cdot12}$.
+(Tightness also follows directly: the off-diagonal entries of $\sum_tx_tx_t^*$ are sums over $t\in\Z_{13}$ of products of $\cos$ and $\sin$ of $g_k\theta t$ and $g_l\theta t$, which vanish because $g_k\pm g_l\not\equiv0$.)
+The points are the orbit of $x_0=\frac1{\sqrt3}(1,1,1)$ under $\operatorname{diag}(e^{\mathbf i\theta},e^{3\mathbf j\theta},e^{9\mathbf k\theta})\in\mathrm{Sp}(3)$.
+The statement about $\{0,1,3,9\}$ is a direct computation: $\frac12(0+1-3-9)\equiv1$, $\frac12(0+3-1-9)\equiv3$, $\frac12(0+9-1-3)\equiv9$, and then the $\pm g_k\pm g_l$ are exactly the differences of $\{0,1,3,9\}$.
+\end{proof}
+
+\subsection*{The $25$ points}
+Let $\OO=\HH\oplus\HH$ with $(a,b)(c,d)=(ac-\cj db,\,da+b\cj c)$, real coordinates $x_0,\dots,x_7$ ($a=x_0+x_1\mathbf i+x_2\mathbf j+x_3\mathbf k$, $b=x_4+\dots$) and complex coordinates $z_0,\dots,z_3=x_0+ix_1,\,x_2+ix_3,\,x_4+ix_5,\,x_6+ix_7$.
+In these coordinates the product is
+\begin{align*}
+(xy)_0&=x_0y_0-x_1\cj{y_1}-x_2\cj{y_2}-\cj{x_3}y_3, &
+(xy)_1&=x_0y_1+x_1\cj{y_0}+\cj{x_2}y_3-x_3\cj{y_2},\\
+(xy)_2&=x_0y_2-\cj{x_1}y_3+x_2\cj{y_0}+x_3\cj{y_1}, &
+(xy)_3&=\cj{x_0}y_3+x_1y_2-x_2y_1+x_3y_0 .
+\end{align*}
+Write $X\in\Herm_3(\OO)$ as $\begin{psmallmatrix}\xi_1&x&z\\ \cj x&\xi_2&y\\ \cj z&\cj y&\xi_3\end{psmallmatrix}$, $X\circ Y=\frac12(XY+YX)$.
+For orthogonal maps $A,B,C$ of $\OO$ with
+\begin{equation}\label{eq:triality}
+C(xy)=A(x)B(y)\qquad(x,y\in\OO),
+\end{equation}
+the map $g=(A,B,C)$, $(\xi_i,x,y,z)\mapsto(\xi_i,Ax,By,Cz)$, is an automorphism of $\Herm_3(\OO)$.
+Indeed, the entries of $XY$ are $(XY)_{13}=\xi_1z'+xy'+z\xi_3'$, $(XY)_{12}=\xi_1x'+x\xi_2'+z\cj{y'}$, $(XY)_{23}=\cj xz'+\xi_2y'+y\xi_3'$, and the diagonal entries of $X\circ Y$ are real parts of inner products, which $A,B,C$ preserve; so one needs~\eqref{eq:triality} and $A(z\cj y)=C(z)\cj{B(y)}$, $B(\cj xz)=\cj{A(x)}C(z)$.
+These two follow from~\eqref{eq:triality} by alternativity: $(z\cj y)y=|y|^2z$ gives $C(z)|y|^2=A(z\cj y)B(y)$, and multiplying on the right by $\cj{B(y)}$ gives the first; the second is symmetric.
+
+For $(s,t)\in\Z_5^2$ and $\zeta=e^{2\pi i/5}$ let $A_{s,t},B_{s,t},C_{s,t}$ multiply the complex coordinate $z_r$ by $\zeta^{\ip{\alpha_r}{(s,t)}}$, $\zeta^{\ip{\beta_r}{(s,t)}}$, $\zeta^{\ip{\gamma_r}{(s,t)}}$ respectively, where
+\begin{align*}
+(\alpha_0,\dots,\alpha_3)&=\big((3,-3),(2,2),(1,-1),(1,1)\big),\\
+(\beta_0,\dots,\beta_3)&=\big((2,-1),(2,1),(1,3),(1,2)\big),\\
+(\gamma_0,\dots,\gamma_3)&=\big((0,1),(0,-2),(-1,0),(-2,0)\big).
+\end{align*}
+These are orthogonal, and~\eqref{eq:triality} holds: each of the $16$ monomials above gives one congruence modulo $5$, e.g.\ for $(xy)_0$: $\alpha_0+\beta_0=(5,-4)\equiv\gamma_0$, $\alpha_1-\beta_1=(0,1)=\gamma_0$, $\alpha_2-\beta_2=(0,-4)\equiv\gamma_0$, $\beta_3-\alpha_3=(0,1)=\gamma_0$, and similarly for the other twelve (checked exactly in \texttt{code/check-op2-25-points.py}, together with the two derived relations).
+So $g_{s,t}=(A_{s,t},B_{s,t},C_{s,t})$ is a group $\Z_5^2$ of automorphisms fixing the diagonal Jordan frame.
+On each of the $12$ real planes of the off-diagonal complex coordinates it acts by a rotation through $2\pi\chi(s,t)/5$, where $\chi$ runs over the $12$ vectors $\alpha_r,\beta_r,\gamma_r$; these represent the $12$ classes of $(\Z_5^2\setminus0)/\pm1$ exactly once.
+Let $w=\frac12(1+\mathbf j+(0,1)+(0,\mathbf j))$, whose complex coordinates are $(\frac12,\frac12,\frac12,\frac12)$; $w$ lies in the copy $\R+\R u$ of $\C$, $u=\frac1{\sqrt3}(\mathbf j+(0,1)+(0,\mathbf j))$, and $w^3=-1$.
+Put
+\begin{equation}\label{eq:25}
+p_0=\frac13\begin{pmatrix}1&w&w^2\\ \cj w&1&w\\ \cj w^2&\cj w&1\end{pmatrix},\qquad p_{s,t}=g_{s,t}(p_0).
+\end{equation}
+Explicitly, $p_{s,t}$ has diagonal $\frac13$ and off-diagonal entries $\frac13x,\frac13y,\frac13z$ with complex coordinates
+$x=\frac12(\zeta^{3(s-t)},\zeta^{2(s+t)},\zeta^{s-t},\zeta^{s+t})$, $y=\frac12(\zeta^{2s-t},\zeta^{2s+t},\zeta^{s+3t},\zeta^{s+2t})$, $z=xy=\frac12(-\zeta^{t},\zeta^{-2t},\zeta^{-s},\zeta^{-2s})$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:C}(2)]
+$p_0=vv^*$ with $v=\frac1{\sqrt3}(1,\cj w,\cj w^2)$ in $\Herm_3(\R+\R u)\cong\Herm_3(\C)$, a subalgebra; so $p_0$ is an idempotent of trace $1$, hence a point, and it is flat with respect to the diagonal frame.
+Each of its $12$ off-diagonal complex coordinates has modulus $\frac16$, so the corresponding real plane carries $\|\cdot\|^2=2\cdot\frac1{36}=\frac1{18}$, split equally between $\chi$ and $-\chi$: $\mu_{\pm\chi}=\frac1{36}$, while $\mu_1=|\frac13e|^2=\frac13$.
+Since no $\chi$ is $0$, $V^G$ is the span of the diagonal frame. By Lemma~\ref{lem:orbit}, $\ip{gp_0}{p_0}=\frac13+\frac1{36}\sum_{\chi\ne0}\zeta^{\chi(g)}=\frac13-\frac1{36}=\frac{11}{36}=\frac{25-3}{3\cdot24}$ for $g\ne1$, and the orbit is tight.
+\end{proof}
+
+\begin{remark}
+In Lemma~\ref{lem:orbit} with $G$ in a maximal torus fixing a Jordan frame, the condition of Proposition~\ref{prop:C} says that the nonzero weights of the torus on $V_{\rm off}$ (the roots of $A_{d-1}$ for $\C$, of $D_d$ for $\HH$, and the $24$ short roots of $F_4$ for $\OO$) restrict bijectively onto the nontrivial characters of $G$: together with $0$ they tile the weight lattice.
+For $\C$ these are exactly the abelian planar difference sets (Singer frames), cf.~\cite{Kob26}; Proposition~\ref{prop:C} gives the cases $D_3$ ($\Z_{13}$) and the $D_4$ system of short roots of $F_4$ ($\Z_5^2$).
+\end{remark}
+
+\section{The $27$ points: proof of Theorem~\ref{thm:D}}\label{sec:D}
+
+\subsection*{The model}
+Let $\omega=e^{2\pi i/3}$, let $\F_{27}=\F_3[g]/(g^3-g-1)$ and $\chi_k=g^k$ ($k\in\Z_{13}$).
+The element $g$ has norm $1$, so it has order $13$, and $\chi_0,\dots,\chi_{12}$ represent the $13$ points of $PG(2,3)=(\F_3^3\setminus0)/\pm1$; the line through $\chi_0,\chi_1$ is $\{\chi_0,\chi_1,\chi_3,\chi_9\}$ ($g^3=g+1$, $g^9=g-1$), so the lines are the translates of the planar difference set $\{0,1,3,9\}$.
+Let $A_\C$ have basis $e,u_k,\ub_k$ ($k\in\Z_{13}$) and the commutative product with identity $e$ and
+\[
+u_k\circ u_k=\ub_k,\qquad u_k\circ\ub_k=e,\qquad u_i\circ u_{i+\delta}=\tfrac12\phi_\delta\,X_{i+\ell_\delta},\qquad u_i\circ\ub_{i+\delta}=\tfrac12\phi'_\delta\,X'_{i+\ell'_\delta}\quad(\delta\ne0),
+\]
+where $(\phi_\delta,X_{\ell_\delta})$ and $(\phi'_\delta,X'_{\ell'_\delta})$ are given in Table~\ref{tab:model} ($X,X'\in\{u,\ub\}$), and $\ub_i\circ\ub_j$ is obtained from $u_i\circ u_j$ by exchanging $u\leftrightarrow\ub$ and conjugating the coefficient.
+Let $A=\{\xi e+\sum_k(z_ku_k+\cj{z_k}\ub_k):\xi\in\R,\ z_k\in\C\}$, $\tau(x)=3\xi$, and $\ip xy=\tau(x\circ y)$, so that $\ip xx=3\xi^2+6\sum_k|z_k|^2$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c|cccccccccccc}
+\toprule
+$\delta$ & 1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$-\phi_\delta$ & $\omega$&$\omega$&$1$&$\omega^2$&$\omega$&$\omega$&$\omega$&$\omega$&$\omega^2$&$1$&$\omega$&$\omega$\\
+$X_{\ell_\delta}$ & $u_3$&$\ub_8$&$u_9$&$u_5$&$\ub_7$&$\ub_{11}$&$\ub_5$&$\ub_2$&$u_1$&$u_6$&$\ub_6$&$u_2$\\
+\midrule
+$-\phi'_\delta$ & $\omega^2$&$\omega$&$\omega$&$1$&$\omega^2$&$1$&$1$&$\omega$&$1$&$\omega^2$&$\omega^2$&$\omega$\\
+$X'_{\ell'_\delta}$ & $\ub_9$&$\ub_{12}$&$\ub_1$&$u_7$&$\ub_4$&$\ub_{10}$&$u_4$&$u_{12}$&$\ub_3$&$u_{11}$&$u_{10}$&$u_8$\\
+\bottomrule
+\end{tabular}
+\caption{The products $u_0\circ u_\delta=\frac12\phi_\delta X_{\ell_\delta}$ and $u_0\circ\ub_\delta=\frac12\phi'_\delta X'_{\ell'_\delta}$; all others follow by $u_k\mapsto u_{k+i}$.}\label{tab:model}
+\end{table}
+
+\begin{proposition}\label{prop:model}
+\begin{enumerate}
+\item[(a)] $A$ is a Jordan algebra isomorphic to $\Herm_3(\OO)$, with trace $\tau$.
+\item[(b)] It is graded by $\F_3^3$ with $\deg u_k=\chi_k$, $\deg\ub_k=-\chi_k$, $\deg e=0$; the $27$ degrees are distinct. For $i\ne j$, $u_i\circ u_j$ and $u_i\circ\ub_j$ are multiples of $u_l$ or $\ub_l$ with $\chi_l$ on the line through $\chi_i,\chi_j$.
+\item[(c)] For $x\in\F_3^3$, $g_x:u_k\mapsto\omega^{\ip x{\chi_k}}u_k$ is an automorphism; $G=\{g_x\}\cong\Z_3^3$, $A^G=\R e$, and $A$ is the regular representation of $G$.
+The maps $s:u_k\mapsto u_{k+1}$ and $\psi:u_k\mapsto\omega u_{3k}$ (with $\ub_k\mapsto\ub_{k+1}$, $\ub_k\mapsto\cj\omega\ub_{3k}$) are automorphisms; $s$ has order $13$ and normalises $G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The following are finite exact checks in $\Z[\omega,\frac12]$ (\texttt{code/check-op2-27-points.py}): commutativity, the grading in~(b), the line property, the fully linearised Jordan identity $((ab)c)d+((bd)c)a+((da)c)b=(ab)(cd)+(bd)(ca)+(da)(cb)$ for all $27^4$ quadruples of basis elements (which implies the Jordan identity), associativity of the form $\tau(x\circ y)$, the automorphism property of $g_x$, $s$ and $\psi$ on all pairs of basis elements, and a non-associative triple.
+The $e$-component of a product of basis elements is nonzero only for $u_k\circ\ub_k=e$, so $\ip xx=3\xi^2+6\sum|z_k|^2>0$ on $A$. So $A$ is a Euclidean Jordan algebra in the sense of~\cite[Ch.~III]{FK94}, hence a direct sum of simple ideals~\cite[Ch.~III]{FK94}.
+The automorphisms permute the simple ideals, and their identities $e_1,\dots,e_t$ span a subspace $E$ invariant under $\Gamma=\langle G,s\rangle$.
+Since the $27$ degrees are distinct, $E_\C$ is a sum of degree lines; it contains $e$, it is closed under conjugation, and it is $s$-invariant, so $E_\C=\C e$ or $E_\C=A_\C$.
+In the second case $A=E\cong\R^{27}$ would be associative; hence $t=1$ and $A$ is simple.
+It contains the three orthogonal idempotents $\varepsilon_r=\frac13(e+\omega^ru_0+\omega^{2r}\ub_0)$, $r=0,1,2$ (the span of $e,u_0,\ub_0$ is the group algebra of $\Z_3$, and the $\varepsilon_r$ are real), so its rank is at least $3$ and it is not a spin factor; among $\Herm_d(\R),\Herm_d(\C),\Herm_d(\HH),\Herm_3(\OO)$ only $\Herm_3(\OO)$ has dimension $27$.
+The trace of a simple Euclidean Jordan algebra is determined up to a factor by associativity, and $\tau(e)=3$ is the rank.
+In (c), $A^G=\R e$ and regularity follow from (b); $s g_x s^{-1}=g_{x'}$ with $\ip{x'}{\chi_k}=\ip x{\chi_{k-1}}=\ip x{g^{-1}\chi_k}$.
+\end{proof}
+
+\begin{remark}
+$G$ is a non-toral elementary abelian subgroup of $F_4$: a subgroup of a maximal torus fixes a Jordan frame, so $\dim V^G\ge3$.
+Griess~\cite{Gri90,Gri91} (see also Alekseevskii~\cite{Ale74}) showed that $F_4$ has such a subgroup $3^3$ with normaliser $3^3{:}SL_3(3)$, and constructed the Albert algebra from it; the associated $\Z_3^3$-grading of the Albert algebra is fine, with Weyl group $SL_3(3)$ (Draper--Mart\'in~\cite{DM09}, Elduque--Kochetov~\cite{EK12}).
+Table~\ref{tab:model} is an explicit form of this grading, with an element of order $13$ of $SL_3(3)$ diagonalised; our proof does not depend on these results.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $S=\sum_ku_k$. An exact computation gives
+\[
+S\circ S=(1-3\omega)\,\cj S,\qquad S\circ\cj S=13\,e,
+\]
+where $\cj S=\sum_k\ub_k$. The fixed space of $s$ is $A^s=\{\xi e+bS+\cj b\cj S\}$, a $3$-dimensional associative subalgebra.
+For $p=\frac13e+bS+\cj b\cj S$ we get $p\circ p=(\frac19+26|b|^2)e+(\frac23b+\cj b^2(1-3\omega^2))S+\text{conj}$, so $p\circ p=p$ if and only if $|b|^2=\frac1{117}$ and $b^3(1-3\omega)=\frac{|b|^2}3$, i.e.
+\[
+b^3=\frac{1-3\omega^2}{351\cdot|1-3\omega|^2}=\frac{4+3\omega}{4563}.
+\]
+The three cube roots give three primitive idempotents (trace $1$) $p^{(0)},p^{(1)},p^{(2)}$ in $A^s$, pairwise orthogonal and summing to $e$; idempotents of $A^s$ with trace $1$ are of this form, so $s$ has exactly these three fixed points in $\OO P^2$.
+Since $\psi(S)=\omega S$, $\psi$ permutes them cyclically.
+
+For $p=p^{(r)}$ and $x\in\F_3^3$ put $p_x=g_xp$; then $p_x=\frac13e+\sum_k(b\omega^{c_k(x)}u_k+\text{conj})$ with $c_k(x)=\ip x{\chi_k}$.
+As the $\chi_k$ represent all points of $PG(2,3)$, $x\mapsto c(x)$ is the ternary simplex code: every nonzero word vanishes in exactly the $4$ coordinates of a line, so has weight $9$.
+For $x\ne y$, by linearity,
+\[
+\ip{p_x}{p_y}=\frac13+6|b|^2\,\Re\sum_k\omega^{c_k(x-y)}=\frac13+\frac{6}{117}\Big(4-\frac92\Big)=\frac13-\frac1{39}=\frac4{13}=\frac{27-3}{3\cdot26},
+\]
+and $\sum_xp_x=9e$ since each $c_k$ takes each value $9$ times. So $Gp$ is a tight simplex of $27=D$ points.
+(Equivalently, by Lemma~\ref{lem:orbit}: $s$ permutes the $13$ planes $\C u_k$ transitively, so the components of $p$ have equal norms.)
+Since $N=D$, the $p_x$ form a basis, their Gram matrix has eigenvalues $1-a^2$ and $\frac Nd$, and hence the frame operator $\sum_xp_x\ip{p_x}{\cdot}$ equals $(1-a^2)\Id+c\,e\ip e\cdot$ for a constant $c$; this is the defining property of a projective $2$-design, and $N=D$ is the smallest possible size of a projective $2$-design, so $Gp$ is a tight $2$-design.
+Finally $s$ fixes $p$ and normalises $G$, so $G\rtimes\langle s\rangle$ preserves $Gp$.
+\end{proof}
+
+\begin{remark}
+A computer search (\texttt{code/check-op2-27-points.py}) over the permutations of the $27$ points preserving the tensor $\ip{p_x\circ p_y}{p_z}$ (since the points form a basis, these are exactly the automorphisms of $A$ preserving the set) finds a group of order exactly $351$, with $26$ elements of order $3$ and $324$ of order $13$.
+So the full symmetry group of the simplex in $F_4$ is $3^3{:}13$.
+This step uses floating point to recognise the $8$ distinct values of the tensor, which are separated by more than $7\cdot10^{-3}$.
+The file \texttt{data/op2-27-points.csv} gives the same simplex (up to $F_4$) in the matrix model of $\Herm_3(\OO)$, found numerically from an explicit $G$ and $s$ in $F_4$; \texttt{code/check-data.py} verifies it to about $10^{-14}$.
+\end{remark}
+
+\section{Remarks}
+
+\emph{Scope.} The results concern the sizes $D-d+1$ and $D$ that remain after the gap theorem. Theorem~\ref{thm:B}(iii) reduces the existence question at $N=D-d+1$ to flat configurations, i.e.\ to a question about $N$ points in the affine space $\frac1de+V_{\rm off}$; for $\C$ this is the reformulation by complex Hadamard matrices of~\cite{Kob26}.
+Unlike the complex case, over $\HH$ tight simplices at the endpoint need not come from groups: least-squares searches from random starts (\texttt{code/check-theorem-b.py}) find $13$-point simplices in $\HH P^2$ other than Proposition~\ref{prop:C}(1), and they are flat, as they must be.
+Nothing here bears on the existence of projective planes of non-prime-power order.
+
+\emph{Computations.} The exact parts (Proposition~\ref{prop:C} and Proposition~\ref{prop:model}, Theorem~\ref{thm:D}) use integer or rational arithmetic; the numerical parts (Theorem~\ref{thm:B} consistency checks, the symmetry group, the data files) use double precision.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ale74}
+A.~V.~Alekseevskii,
+\emph{Jordan finite commutative subgroups of simple complex Lie groups},
+Funct.\ Anal.\ Appl.\ 8 (1974) 277--279.
+
+\bibitem{CKM16}
+H.~Cohn, A.~Kumar, G.~Minton,
+\emph{Optimal simplices and codes in projective spaces},
+Geom.\ Topol.\ 20 (2016) 1289--1357; arXiv:1308.3188.
+
+\bibitem{DM09}
+C.~Draper, C.~Mart\'in,
+\emph{Gradings on the Albert algebra and on $f_4$},
+Rev.\ Mat.\ Iberoam.\ 25 (2009) 841--908; arXiv:math/0703840.
+
+\bibitem{EK12}
+A.~Elduque, M.~Kochetov,
+\emph{Weyl groups of fine gradings on matrix algebras, octonions and the Albert algebra},
+J.\ Algebra 366 (2012) 165--186; arXiv:1009.1462.
+
+\bibitem{FK94}
+J.~Faraut, A.~Kor\'anyi,
+\emph{Analysis on Symmetric Cones},
+Oxford University Press, 1994.
+
+\bibitem{FJM26}
+M.~Fickus, J.~Jasper, D.~G.~Mixon,
+\emph{The Singer--Zauner gap for equiangular tight frames},
+arXiv:2605.28738 (2026).
+
+\bibitem{FJMP21}
+M.~Fickus, J.~Jasper, D.~G.~Mixon, J.~D.~Peterson,
+\emph{Hadamard equiangular tight frames},
+Appl.\ Comput.\ Harmon.\ Anal.\ 50 (2021) 281--302; arXiv:1703.05353.
+
+\bibitem{GR09}
+C.~Godsil, A.~Roy,
+\emph{Equiangular lines, mutually unbiased bases, and spin models},
+European J.\ Combin.\ 30 (2009) 246--262; arXiv:quant-ph/0511004.
+
+\bibitem{Gri90}
+R.~L.~Griess, Jr.,
+\emph{A Moufang loop, the exceptional Jordan algebra, and a cubic form in $27$ variables},
+J.\ Algebra 131 (1990); doi:10.1016/0021-8693(90)90176-O.
+
+\bibitem{Gri91}
+R.~L.~Griess, Jr.,
+\emph{Elementary abelian $p$-subgroups of algebraic groups},
+Geom.\ Dedicata 39 (1991) 253--305.
+
+\bibitem{JvNW34}
+P.~Jordan, J.~von Neumann, E.~Wigner,
+\emph{On an algebraic generalization of the quantum mechanical formalism},
+Ann.\ of Math.\ 35 (1934) 29--64.
+
+\bibitem{Kob26}
+Y.~Kobayashi,
+\emph{Equiangular tight frames of $d^2-d+1$ vectors are flat},
+2026, \url{https://github.com/yudaikobayashi/maximal-complex-etf-flat}.
+
+\bibitem{Nas22}
+B.~Nasmith,
+\emph{Octonions and the two strictly projective tight $5$-designs},
+Algebr.\ Comb.\ 5 (2022) 401--411; arXiv:2007.15163.
+
+\bibitem{STDH07}
+M.~A.~Sustik, J.~A.~Tropp, I.~S.~Dhillon, R.~W.~Heath, Jr.,
+\emph{On the existence of equiangular tight frames},
+Linear Algebra Appl.\ 426 (2007) 619--635.
+
+\bibitem{vdB26}
+F.~G.~A.~van den Berg,
+\emph{Why the second largest tight simplex does not occur: a proof of two conjectures of Cohn, Kumar and Minton},
+Zenodo (2026), doi:10.5281/zenodo.24657236 (version~3: record 24910517).
+
+\end{thebibliography}
+
+\end{document}
