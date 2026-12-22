@@ -27,7 +27,7 @@ N ≤ D − d + 1 (van den Berg, Zenodo doi:10.5281/zenodo.24657236). This repos
   than 3³:13. Our proof uses an exact computer check, Nasmith's does not.
 - **Theorem E.** Tight simplices of N = 2d² − 2d + 1 points in HP^{d−1}, d ≥ 3, with a symmetry
   group that is transitive on the points. For d = 3 the only one, up to congruence, is the
-  Z_13-orbit of Proposition C. For 4 ≤ d ≤ 13 there is none, and there is none for any d ≥ 4 such
+  Z_13-orbit of Proposition C. For 4 ≤ d ≤ 28 there is none (Theorem 15; 14 ≤ d ≤ 28 added on 23 December 2026, by hand, with three independent exhaustive checks), and there is none for any d ≥ 4 such
   that all prime divisors of N are larger than d. The proof does not use a computer.
 - **Further results on symmetry** (Sections 6 and 7). In HP^{d−1}, a symmetry of prime order p > d of such a simplex fixes the
   Jordan frame and no point, so p divides N. A tight simplex of 25 points in HP³ has a symmetry
@@ -74,6 +74,7 @@ statement above (Herm_3(C) and Herm_8(C)) is due to Zhu (arXiv:1412.1099, Theore
 | `check-op2-27-points.py` | Theorem D: the 13-coordinate model (commutativity, F_3³-grading, PG(2,3) lines, linearised Jordan identity on all 27⁴ basis quadruples, associative positive trace form, automorphisms s, ψ, G), S∘S = (1−3ω)S̄, S∘S̄ = 13e, code weights, Gram value 4/13; symmetry group of order 351 | exact in Z[ω, 1/2]; group search numeric |
 | `check-theorem-b.py` | Theorem B: the basis identity in Herm_d(R, C, H) and Herm_3(O); identity (i) on least-squares tight simplices; flatness at the endpoint | numeric |
 | `check-transitive.py` | Theorem E and Sections 6, 7: factorisations and congruences used in the proof; the covering lemma for (d, p) = (9, 29), (12, 53) by periodic orbits over finite fields; no Z_25 for OP² (all 25⁴ cases); the stabilisers for the Hesse SIC and the Hoggar lines | exact; last item numeric |
+| `check-transitive-28.py`, `search-covers-dfs.cpp` | Theorem 15 (4 ≤ d ≤ 28): the table of possible r, the covers by three methods (power sums in F_p, periodic points in F_l, plain depth-first search), the cases (9, 29) and (16, 37) | exact |
 | `search-covers.cpp` | the covering lemma for (d, p) = (7, 17), (9, 29), (12, 53), and other small cases, by exhaustive search over all multisets | exact |
 | `check-hp3-28-points.py` | not our result: the tight simplex of 28 points in HP³ from the blog post cited above, all 378 squared overlaps = 2/9 | exact in Z[ζ_28] |
 | `check-data.py` | the files in `data/` in an independent octonion model; equivalence of the two 27-point coordinate sets under F_4 | numeric |

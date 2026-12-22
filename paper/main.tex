@@ -48,7 +48,7 @@ The proof is a commutator identity for the orthogonal complement of the span of 
 In particular every tight simplex of $13$ points in $\HH P^2$ and of $25$ points in $\OO P^2$ is flat.
 We give closed forms for such simplices, as orbits of $\Z_{13}$ and $\Z_5^2$, whose existence was previously known from computer-assisted proofs of Cohn, Kumar and Minton.
 We also describe an explicit tight simplex of $27$ points in $\OO P^2$ (a tight projective $2$-design), which was constructed first by Nasmith (2026): it is the orbit of the non-toral subgroup $\Z_3^3$ of $F_4$ through a fixed point of an element of order $13$ of its normaliser, its points correspond to the words of the ternary simplex code $[13,3,9]$, and its symmetry group contains $3^3{:}13$.
-Finally we study endpoint simplices with a transitive symmetry group. In $\HH P^2$ the $\Z_{13}$-orbit is the only one up to congruence; in $\HH P^{d-1}$ there is none for $4\le d\le13$, nor for any $d\ge4$ such that all prime divisors of $N=2d^2-2d+1$ are larger than $d$.
+Finally we study endpoint simplices with a transitive symmetry group. In $\HH P^2$ the $\Z_{13}$-orbit is the only one up to congruence; in $\HH P^{d-1}$ there is none for $4\le d\le28$, nor for any $d\ge4$ such that all prime divisors of $N=2d^2-2d+1$ are larger than $d$.
 \end{abstract}
 
 \maketitle
@@ -143,7 +143,7 @@ Let $d\ge3$ and let $X$ be a tight simplex of $N=2d^2-2d+1$ points in $\HH P^{d-
 \item[(ii)] If $d\ge4$, then $N$ has a prime divisor $p\le d$, and the subgroup fixing each element of the Jordan frame of $X$ is not transitive on $X$.
 \item[(iii)] $d$ is not one of $4,5,\dots,13$.
 \end{enumerate}
-In particular, for $4\le d\le13$, and for every $d\ge4$ such that all prime divisors of $2d^2-2d+1$ are larger than $d$, no tight simplex of $2d^2-2d+1$ points in $\HH P^{d-1}$ has a transitive symmetry group.
+In particular, for $4\le d\le13$ (and, by Theorem~\ref{thm:28} in Section~\ref{sec:E}, for $4\le d\le28$), and for every $d\ge4$ such that all prime divisors of $2d^2-2d+1$ are larger than $d$, no tight simplex of $2d^2-2d+1$ points in $\HH P^{d-1}$ has a transitive symmetry group.
 \end{mainthm}
 
 For $d=4,5,6$ this is the case of a transitive symmetry group of a conjecture which Cohn, Kumar and Minton made on numerical evidence, namely that $\HH P^3$, $\HH P^4$, $\HH P^5$ have no tight simplices in certain ranges of $N$ containing the endpoint (see the remark after the proof in Section~\ref{sec:E}; the conjecture is false for $28$ points in $\HH P^3$, which is not an endpoint).
@@ -536,7 +536,7 @@ For $d\ne7,9,12$ all prime divisors of $N$ are larger than $d$, and (ii) applies
 
 For $d=7,9,12$ only the existence of an element of order $p$ was used, not transitivity: an endpoint simplex in $\HH P^{6}$, $\HH P^{8}$, $\HH P^{11}$ has no symmetry of order $17$, $29$, $53$, respectively.
 Lemma~\ref{lem:cover} is confirmed by exhaustive computer searches (\texttt{code/search-covers.cpp} and \texttt{code/check-transitive.py}), on which the proof does not depend.
-The method does not settle all $d$: for $d=22$, $p=37$, $u=25$ the elements $0,0,0,0,1,2,\dots,18$ satisfy~\eqref{eq:cover}. We have not examined the values $d\ge14$ for which $N$ has a prime divisor at most $d$; the first one is $d=14$, $N=5\cdot73$.
+The method does not settle all $d$: for $d=22$, $p=37$, $u=25$ the elements $0,0,0,0,1,2,\dots,18$ satisfy~\eqref{eq:cover}. Theorem~\ref{thm:28} below extends~(iii) to $d\le28$.
 
 \begin{remark}
 Cohn, Kumar and Minton conjectured, because their numerical searches did not find approximate solutions, that $\HH P^3$, $\HH P^4$ and $\HH P^5$ have no tight simplices of $N$ points for $22\le N\le28$, $29\le N\le45$ and $36\le N\le66$, respectively~\cite[Sec.~4.1 and part~(c) of Tables~4.2--4.4]{CKM16}.
@@ -552,6 +552,134 @@ Let $X$ be a tight simplex of $25$ points in $\HH P^3$. Then $|\Aut(X)|=2^a3^b5^
 By Proposition~\ref{prop:prime} a prime $p>4$ dividing $|\Aut(X)|$ divides $25$. Let $P$ be a Sylow $5$-subgroup; $P\subseteq K$ by Lemma~\ref{lem:sym}(c). Elements of order $5$ have no fixed points, so no nontrivial element of $P$ has one, $P$ acts semiregularly and $|P|$ divides $25$. If $|P|=25$, then $P$ and $K$ are transitive, contrary to Proposition~\ref{prop:framefix}.
 Now let $g$ have order $5$, and let $n_0,n_1,n_2$ be the numbers of $g_k$ equal to $0,\pm1,\pm2$. In~\eqref{eq:cover}, $u=5$ and $0$ is covered $4\binom{n_0}2+2\binom{n_1}2+2\binom{n_2}2=4$ times. With $n_0+n_1+n_2=4$ this leaves $(n_0,n_1,n_2)=(2,1,1)$ and $(0,2,2)$. (Both satisfy~\eqref{eq:cover}.)
 \end{proof}
+
+\subsection*{Transitive groups in dimensions up to $28$}
+
+We now extend Theorem~\ref{thm:E}(iii).
+
+\begin{theorem}\label{thm:28}
+For $4\le d\le28$ no tight simplex of $N=2d^2-2d+1$ points in $\HH P^{d-1}$ has a symmetry group which is transitive on its points.
+\end{theorem}
+
+Let $X$ be a tight simplex of $N=2d^2-2d+1$ points in $\HH P^{d-1}$, $d\ge3$, and let $K$ be the group of its symmetries which fix every element $c_k$ of its Jordan frame. Note that $N$ is prime to $6$. In the next two lemmas we assume that $\Aut(X)$ is transitive on $X$ and let $r$ be the number of orbits of $K$ on $X$. By Lemma~\ref{lem:sym}, all these orbits have size $N/r$, and $r$ divides $|\Aut(X)/K|$, which divides $d!$.
+
+\begin{lemma}\label{lem:Areg}
+$K$ has an abelian subgroup $A$ of order $N/r$ which acts regularly on every $K$-orbit. If $p$ is a prime divisor of $N/r$, there are $g_1,\dots,g_d\in\Z_p$ with~\eqref{eq:cover}.
+\end{lemma}
+
+\begin{proof}
+For a positive integer $n$ let $n'$ be its largest divisor prime to $6$. By Step~1 of the proof of Proposition~\ref{prop:framefix} (this part does not use transitivity), $K$ has an abelian subgroup $A$ of order $|K|'$, which is the image of a subgroup of the same order of $\mathrm{Sp}(1)^d$.
+Let $a\in A$ fix a point $xx^*\in X$, and let $\operatorname{diag}(q_1,\dots,q_d)$ be the lift of $a$ of order prime to $6$. Then $q_kx_k=x_k\lambda$ for all $k$ with one $\lambda\in\mathrm{Sp}(1)$. By flatness $x_k\ne0$, so every $q_k$ is conjugate to $\lambda$. As in the proof of Proposition~\ref{prop:prime}, $a$ has trace $4\Re(q_k)\Re(q_l)=4(\Re\lambda)^2$ on $V_{kl}$, and it fixes $1+\binom d2(2\Re\lambda)^2$ points of $X$. So the algebraic integer $(2\Re\lambda)^2=2+2\Re(\lambda^2)$ is rational, hence an integer, and the order of $\lambda^2$ is $1$, $2$, $3$, $4$ or $6$. As the order of $\lambda$ is prime to $6$, $\lambda=1$ and $a=1$.
+
+So $A$ acts semiregularly on $X$, and $|A|\le N/r$. On the other hand $|K|=\frac Nr|K_x|$ for $x\in X$, and $N/r$ is prime to $6$, so $|A|=|K|'=\frac Nr|K_x|'\ge\frac Nr$. Hence $|A|=N/r$, and $A$ is regular on each $K$-orbit.
+Let $g\in A$ have prime order $p$. No power $g^i\ne1$ has a fixed point, and~\eqref{eq:cover} follows as in the last paragraph of the proof of Proposition~\ref{prop:prime}.
+\end{proof}
+
+\begin{lemma}\label{lem:rank}
+$d\le3r$.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be as in Lemma~\ref{lem:Areg}. As in Step~2 of the proof of Proposition~\ref{prop:framefix} choose units $u_k\in\operatorname{Im}\HH$ such that the $k$-th entries of (the lifts of) the elements of $A$ lie in $\R+\R u_k$; if all these entries are $1$, then $u_k$ is arbitrary. Let $k<l$ and $J:V_{kl}\to V_{kl}$, $y\mapsto u_kyu_l$. This map is self-adjoint, has trace $0$ and commutes with $A$.
+
+For $p\in X$ let $p_{\rm off}=p-\frac1de$ be its component in $V_{\rm off}$, and $p_{kl}$ its component in $V_{kl}$. The vectors $p_{\rm off}$ are the vertices of a regular simplex with $N=\dim V_{\rm off}+1$ vertices and with centre $0$. So $\sum_{p\in X}\ip{p_{\rm off}}v\ip{p_{\rm off}}w=c\,\ip vw$ for $v,w\in V_{\rm off}$, with a constant $c$, and
+\[
+\sum_{p\in X}\ip{p_{kl}}{Jp_{kl}}=c\,\Tr J=0 .
+\]
+The summand does not change if $p$ is replaced by $ap$, $a\in A$. Let $p^{(1)},\dots,p^{(r)}$ be representatives of the orbits of $A$, all of size $N/r$, and write $p^{(i)}=xx^*$, $x=\frac1{\sqrt d}(x^{(i)}_1,\dots,x^{(i)}_d)$ with $|x^{(i)}_k|=1$. By the computation in Step~3 of the proof of Proposition~\ref{prop:framefix}, $\ip{p^{(i)}_{kl}}{Jp^{(i)}_{kl}}$ is a constant multiple of $\ip{v_k^{(i)}}{v_l^{(i)}}$, where $v_k^{(i)}=\cj{x_k^{(i)}}\,u_k\,x_k^{(i)}$ is a unit vector of $\operatorname{Im}\HH\cong\R^3$. Hence $\sum_{i=1}^r\ip{v_k^{(i)}}{v_l^{(i)}}=0$ for all $k<l$. So the $d$ vectors $(v_k^{(1)},\dots,v_k^{(r)})\in\R^{3r}$ are nonzero and pairwise orthogonal.
+\end{proof}
+
+For $r=1$ this is the inequality $d\le3$ of Proposition~\ref{prop:framefix}.
+
+\subsection*{Covers}
+
+Let $p\ge5$ be a prime divisor of $N=2d^2-2d+1$, $u=N/p$ and $h=\frac{p-1}2$. For $g_1,\dots,g_d\in\Z_p$ let $n_0$ be the number of $k$ with $g_k=0$ and $n_c$ the number of $k$ with $g_k=\pm c$, for $c\in\{1,\dots,h\}$; so $n_0+n_1+\dots+n_h=d$. Counting how often $0$ is covered, we see that~\eqref{eq:cover} implies
+\begin{equation}\label{eq:zero}
+2n_0(n_0-1)+\sum_{c=1}^hn_c(n_c-1)=u-1 .
+\end{equation}
+
+\begin{proposition}\label{prop:tri}
+Suppose that $d\not\equiv4^i\pmod p$ for $0\le i\le\frac{p-5}2$, and that $p(p-1)\ge u$. Then there are $g_1,\dots,g_d$ with~\eqref{eq:cover} if and only if there is an integer $w$ with
+\[
+d-1=\tfrac{w(w+1)}2,\qquad p\mid w^2+1,\qquad n_0:=\tfrac12\Big(w+1+\tfrac{w^2+1}p\Big)\ge0 .
+\]
+In this case $g_1,\dots,g_d$ are, up to signs and order, $n_0$ zeros and each of $1,\dots,h$ exactly $\frac{w^2+1}p$ times, for one such $w$.
+In particular, there are no such $g_1,\dots,g_d$ if $d-1$ is not a triangular number.
+\end{proposition}
+
+\begin{proof}
+Let $g_1,\dots,g_d$ satisfy~\eqref{eq:cover}. Put $P_0=d$ and $P_{2m}=\sum_kg_k^{2m}\in\F_p$ for $m\ge1$. For $1\le m<h$ the sum of the $2m$-th powers of the elements of the multiset in~\eqref{eq:cover} is $u\sum_{y\in\F_p}y^{2m}=0$. Expanding it, we get
+\begin{align}
+0&=\sum_{k<l}\ \sum_{\pm,\pm}(\pm g_k\pm g_l)^{2m}
+=4\sum_{k<l}\sum_{j=0}^m\binom{2m}{2j}g_k^{2j}g_l^{2m-2j}\notag\\
+&=(4d-4^m)P_{2m}+2\sum_{j=1}^{m-1}\binom{2m}{2j}P_{2j}P_{2m-2j}.\label{eq:power}
+\end{align}
+(The terms with $k=l$, which are added to get products of power sums, give $2^{2m-1}g_k^{2m}$ in the inner sum.)
+By hypothesis $4d-4^m\ne0$ in $\F_p$ for $1\le m\le h-1=\frac{p-3}2$. So by induction $P_{2m}=0$ for these $m$, that is, $\sum_{c=1}^hn_cc^{2m}=0$. The functions $c\mapsto c^{2m}$, $0\le m<h$, are the characters $\F_p^\times/\{\pm1\}\to\F_p^\times$. As $(n_c)$ is orthogonal to the nontrivial ones, $n_1\equiv\dots\equiv n_h\pmod p$. By~\eqref{eq:zero}, $n_c(n_c-1)\le u-1<p(p-1)$, so $n_c<p$, and $n_1=\dots=n_h=:n$. Here $n\ge1$, as the $g_k$ are not all $0$.
+
+For any such multiset put $T(j)=\sum_k(\zeta^{jg_k}+\zeta^{-jg_k})$, $\zeta=e^{2\pi i/p}$, $j\in\Z_p$. As in~\eqref{eq:T}, condition~\eqref{eq:cover} is equivalent to $T(j)^2=T(2j)+2d-2$ for all $j\ne0$ (Fourier inversion; the total number of residues is correct). Now $T(j)=2n_0-n$ for all $j\ne0$, and with $w=2n_0-n-1$ the condition is $(w+1)w=2d-2$. Moreover $2d=2n_0+2hn=(w+1)+pn$, which gives $pn=2d-w-1=w^2+1$ and $n_0=\frac12(w+1+n)$.
+Conversely, let $w$ be as in the statement, $n=\frac{w^2+1}p$. As $p$ is odd, $n\equiv w+1\pmod2$, so $n_0$ is an integer, $2n_0+(p-1)n=w+1+w^2+1=2d$, and the multiset has $d$ elements and satisfies~\eqref{eq:cover}.
+\end{proof}
+
+\begin{remark}\label{rem:ord}
+From $(2d-1)^2\equiv-1$ and $2d^2\equiv2d-1$ we get $4d^4\equiv-1\pmod p$. If $d\equiv4^i$, then $2^{8i+2}\equiv-1$, and the order of $2$ modulo $p$ is $4$ times an odd number. So the first hypothesis of Proposition~\ref{prop:tri} holds if the order of $2$ modulo $p$ is not $\equiv4\pmod8$. The second hypothesis holds for $p>d$, because then $u<2d<p(p-1)$.
+Examples of covers as in the proposition are $\{0,0,1,2\}$ and $\{1,1,2,2\}$ for $(d,p)=(4,5)$ ($w=2$ and $w=-3$), $\{0^3,1,\dots,8\}$ for $(11,17)$ ($w=4$) and $\{0^4,1,\dots,18\}$ for $(22,37)$ ($w=6$).
+The cover $\{1,3,4\}$ for $(3,13)$, which belongs to the simplex of Proposition~\ref{prop:C}(1), is not of this kind; here $3\equiv4^2\pmod{13}$.
+\end{remark}
+
+\begin{lemma}\label{lem:nocover}
+For $(d,p)=(7,17)$, $(9,29)$, $(12,53)$, $(14,73)$, $(16,37)$, $(24,13)$, $(24,17)$ and $(28,89)$ there are no $g_1,\dots,g_d\in\Z_p$ with~\eqref{eq:cover}. For $(d,p)=(22,37)$ the only ones are, up to signs and order, $0,0,0,0,1,2,\dots,18$.
+\end{lemma}
+
+\begin{proof}
+\emph{All cases except $(9,29)$ and $(16,37)$.} The order of $2$ is $8$ modulo $17$, $9$ modulo $73$ and $11$ modulo $89$, so in these cases Remark~\ref{rem:ord} applies. The powers of $4$ modulo $13$ are $1,3,4,9,10,12$, and $24\equiv11$. The numbers $12$ modulo $53$ and $22$ modulo $37$ are not squares. So the first hypothesis of Proposition~\ref{prop:tri} holds. The second one holds too; for $(24,13)$ and $(24,17)$ we have $u=85<13\cdot12$ and $u=65<17\cdot16$. For $d=12,14,24,28$ the number $d-1$ is not triangular. For $d=7$ we have $w=3$ or $w=-4$; $17\nmid10$, and for $w=-4$ we get $n_0=-1$. For $d=22$ we have $w=6$ or $w=-7$, $37\nmid50$, and $w=6$ gives the solution stated.
+
+\emph{$(9,29)$.} Among $4^{m-1}$, $1\le m\le13$, only $4^5$ is $\equiv9\pmod{29}$. So by~\eqref{eq:power} $P_{2m}=0$ for $1\le m\le13$ unless $m\in\{6,12\}$. By Fourier inversion, the $n_c$ are modulo $29$ the values of a function $\alpha+\beta c^{-12}+\gamma c^{-24}=\alpha+\beta z^4+\gamma z$ of $z=c^4$. As $n_c\le d<29$, $n_c=m_z$ depends only on $z$, which runs over the group $\mu_7=\{1,7,16,20,23,24,25\}$ of $7$th roots of unity in $\F_{29}$, and each $z$ belongs to two of the $14$ classes $\pm c$. So $n_0+2\sum_zm_z=9$, and~\eqref{eq:zero} is $2n_0(n_0-1)+2\sum_zm_z(m_z-1)=4$. Hence $n_0$ is odd, $n_0=1$, and the $m_z$ are $2,1,1,0,0,0,0$ in some order; let them be $2,1,1$ at $z=a,b,b'$. The coefficients of $z^e$ for $e=2,3,5,6$ in the function above are $0$, so $2+(b/a)^{-e}+(b'/a)^{-e}=0$ for these $e$. The only two different elements of $\mu_7\setminus\{1\}$ with sum $-2$ are $7$ and $20=7^2$. So $\{b/a,b'/a\}=\{\omega,\omega^2\}$ with $\omega^{-e}=7$. For two different values of $e$ this gives $\{\omega,\omega^2\}=\{\omega_1,\omega_1^2\}$ with $\omega\ne\omega_1$, so $\omega=\omega_1^2=\omega^4$, a contradiction.
+
+\emph{$(16,37)$.} Among $4^{m-1}$, $1\le m\le17$, only $4^2$ is $\equiv16\pmod{37}$. So $P_{2m}=0$ for $1\le m\le17$ unless $3\mid m$, and the $n_c$, which are smaller than $37$, depend only on $z=c^6\in\mu_6=\{\pm1,\pm10,\pm11\}$. Write $n_c=m_z$; each $z$ belongs to three of the $18$ classes $\pm c$. So $n_0+3\sum_zm_z=16$, and~\eqref{eq:zero} is $2n_0(n_0-1)+3\sum_zm_z(m_z-1)=12$. Hence $n_0\equiv1\pmod3$, $n_0=1$, $\sum m_z=5$, $\sum m_z(m_z-1)=4$, and the $m_z$ are $2,2,1,0,0,0$ in some order. Multiplying all $g_k$ by an element of $\F_{37}^\times$ we may assume that $m_1=1$ and $m_a=m_b=2$.
+Let $S_i=\sum_zm_zz^i$, so that $P_6=3S_1$ and $P_{12}=3S_2$. Equation~\eqref{eq:power} for $m=6$ is $(64-4^6)P_{12}+2\binom{12}6P_6^2=0$, where $64-4^6\equiv1$ and $\binom{12}6=924\equiv-1$. So $S_2=6S_1^2$, where $S_1=1+2(a+b)$, $S_2=1+2(a^2+b^2)$. Modulo $37$ the values are
+\[
+\setlength{\arraycolsep}{3.2pt}
+\begin{array}{c|cccccccccc}
+\{a,b\}&10,11&11,-1&11,-11&11,-10&10,-1&10,-11&10,-10&-1,-11&-1,-10&-10,-11\\\hline
+6S_1^2&-6&-18&6&17&-17&6&6&-8&-18&-15\\
+S_2&-1&-14&4&-1&18&-1&-6&-14&18&-1
+\end{array}
+\]
+and they are different in all ten cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:28}]
+Suppose that $\Aut(X)$ is transitive on $X$, and let $r$ be the number of $K$-orbits. Then $r$ divides $N$ and $d!$, and $r\ge d/3$ by Lemma~\ref{lem:rank}; in particular $r>1$. Table~\ref{tab:28} gives the possible values of $r$. For $d$ not in the table there is none: for $d=4,5,6,8,10,11,13,15,18,20,21,23,25,26$ all prime divisors of $N$ are larger than $d$, and for $d=17,19,27$ we have $N=5\cdot109$, $5\cdot137$, $5\cdot281$, so that $r=5<d/3$.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rlll}
+\toprule
+$d$&$N$&$r$&reason\\\midrule
+$7$&$5\cdot17$&$5$&no cover for $p=17$\\
+$9$&$5\cdot29$&$5$&no cover for $p=29$\\
+$12$&$5\cdot53$&$5$&no cover for $p=53$\\
+$14$&$5\cdot73$&$5$&no cover for $p=73$\\
+$16$&$13\cdot37$&$13$&no cover for $p=37$\\
+$22$&$5^2\cdot37$&$25$&$25\nmid|\Aut(X)/K|$\\
+$24$&$5\cdot13\cdot17$&$13$, $65$&no cover for $p=17$\\
+&&$17$, $85$&no cover for $p=13$\\
+&&$221$, $1105$&$2$-rank of $\Aut(X)$\\
+$28$&$17\cdot89$&$17$&no cover for $p=89$\\\bottomrule
+\end{tabular}
+\caption{The divisors $r$ of $N$ and $d!$ with $r\ge d/3$, for $4\le d\le28$.}\label{tab:28}
+\end{table}
+In the rows with a prime $p$, $p$ divides $N/r$, and Lemma~\ref{lem:Areg} contradicts Lemma~\ref{lem:nocover}. Two cases remain.
+
+\emph{$d=22$, $r=25$.} Here $|A|=37$. By Step~1 of the proof of Proposition~\ref{prop:framefix}, $A$ consists of the elements of $K$ of order prime to $6$ (here $|K|'=37$), so $A$ is normal in $\Aut(X)$. Let $a$ generate $A$. By Lemma~\ref{lem:nocover}, after replacing $a$ by a power, the lift of $a$ of order $37$ is $\operatorname{diag}(q_1,\dots,q_{22})$, where $2\Re q_k=2\cos(2\pi g_k/37)$ and $(g_k)=(0,0,0,0,1,2,\dots,18)$. Let $g\in\Aut(X)$ permute the frame by $\pi$, $gc_k=c_{\pi(k)}$, and let $gag^{-1}=a^s$. A lift of $g$ is a monomial matrix, and it conjugates the lift of $a$ to the lift of $a^s$ of order $37$. So $q_{\pi(k)}^s$ is conjugate to $q_k$ in $\mathrm{Sp}(1)$, and $s\,g_{\pi(k)}=\pm g_k$. Hence $\pi$ preserves the set of the four indices with $g_k=0$, and on the other $18$ indices it is determined by the class of $s$ in $\Z_{37}^\times/\{\pm1\}$. So $\Aut(X)/K$ embeds in $S_4\times\Z_{18}$, and its order divides $24\cdot18$. But $r=25$ divides this order, a contradiction.
+
+\emph{$d=24$, $r\in\{221,1105\}$.} Let $L=\Aut(X)/K\le S_{24}$. Its order is divisible by $r$, hence by $13\cdot17$. An element of order $17$ in $L$ is a $17$-cycle; let $O$ be the orbit of $L$ containing its support, $n=|O|\ge17$, and let $L^O$ be the group induced by $L$ on $O$. As $17>\frac n2$, $L^O$ is primitive: a $17$-cycle cannot permute nontrivially the at most $n/2$ blocks of a nontrivial block system, so the block containing one point of its support contains all of it, and it has more than $n/2$ elements. The other orbits of $L$ have together at most $7$ elements, so an element of $L$ of order $13$ acts nontrivially on $O$, and as $n<26$ it is there a $13$-cycle, which fixes $n-13\ge4$ points of $O$. By a theorem of Jordan \cite[Thm.~13.9]{Wie64}, a primitive group of degree $n$ which contains a $p$-cycle for a prime $p\le n-3$ contains the alternating group. So $L^O\supseteq A_n$, $n\ge17$, and $L^O$ has a subgroup $\Z_2^3$ (already $A_8$ has one).
+On the other hand, by~\cite[Corollary~6]{Kob26c} the Sylow $2$-subgroups of $\Aut(X)$ are cyclic or dihedral (including $\Z_2^2$). The Sylow $2$-subgroups of the quotient $L^O$ of $\Aut(X)$ are quotients of them, so they are cyclic or dihedral too, and all their subgroups are generated by two elements, a contradiction.
+\end{proof}
+
+The proof does not use a computer. The program \texttt{code/check-transitive-28.py} checks the table and Lemma~\ref{lem:nocover} by exhaustive search.
+The first case we have not settled is $d=29$, $N=5^3\cdot13$. There is no cover for $p=13$, so that $r$ is $13$, $65$, $325$ or $1625$, but there are covers for $p=5$, for example $\{0^3,1^{13},2^{13}\}$.
+
 
 \subsection*{The octonionic plane}
 
@@ -677,6 +805,11 @@ P.~Jordan, J.~von Neumann, E.~Wigner,
 \emph{On an algebraic generalization of the quantum mechanical formalism},
 Ann.\ of Math.\ 35 (1934) 29--64.
 
+\bibitem{Kob26c}
+Y.~Kobayashi,
+\emph{Quaternionic tight simplices from Fano planes, and their symmetries of order two},
+2026, \url{https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes}.
+
 \bibitem{Kob26}
 Y.~Kobayashi,
 \emph{Equiangular tight frames of $d^2-d+1$ vectors are flat},
@@ -701,6 +834,11 @@ Linear Algebra Appl.\ 426 (2007) 619--635.
 F.~G.~A.~van den Berg,
 \emph{Why the second largest tight simplex does not occur: a proof of two conjectures of Cohn, Kumar and Minton},
 Zenodo (2026), doi:10.5281/zenodo.24657236 (version~3: record 24910517).
+
+\bibitem{Wie64}
+H.~Wielandt,
+\emph{Finite Permutation Groups},
+Academic Press, 1964.
 
 \bibitem{Yok09}
 I.~Yokota,
