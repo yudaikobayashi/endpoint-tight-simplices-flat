@@ -9,3 +9,7 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/*.toc
 .mypy_cache/
+
+# built from code/*.cpp
+code/*.exe
+code/search-covers

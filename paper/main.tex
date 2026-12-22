@@ -48,6 +48,7 @@ The proof is a commutator identity for the orthogonal complement of the span of 
 In particular every tight simplex of $13$ points in $\HH P^2$ and of $25$ points in $\OO P^2$ is flat.
 We give closed forms for such simplices, as orbits of $\Z_{13}$ and $\Z_5^2$, whose existence was previously known from computer-assisted proofs of Cohn, Kumar and Minton.
 We also give an explicit tight simplex of $27$ points in $\OO P^2$ (a tight projective $2$-design): it is the orbit of the non-toral subgroup $\Z_3^3$ of $F_4$ through a fixed point of an element of order $13$ of its normaliser, its points correspond to the words of the ternary simplex code $[13,3,9]$, and its symmetry group contains $3^3{:}13$.
+Finally we study endpoint simplices with a transitive symmetry group. In $\HH P^2$ the $\Z_{13}$-orbit is the only one up to congruence; in $\HH P^{d-1}$ there is none for $4\le d\le13$, nor for any $d\ge4$ such that all prime divisors of $N=2d^2-2d+1$ are larger than $d$.
 \end{abstract}
 
 \maketitle
@@ -126,10 +127,28 @@ where $\omega=e^{2\pi i/3}$, $c(x)=(c_k(x))_k$ runs over the ternary simplex cod
 The three choices of the cube root are permuted by an automorphism.
 \end{mainthm}
 
-The mechanism is the octonionic analogue of a Weyl--Heisenberg covariant SIC in $\C^d$, an orbit of $G=\Z_d^2$ acting on $\Herm_d(\C)$ by its regular representation, with a fiducial point fixed by an element of the normaliser of $G$ (as in Zauner's conjecture).
+The third aim is the question which endpoint simplices in $\HH P^{d-1}$ have a symmetry group that is transitive on their points, as the Singer difference sets give for infinitely many $d$ over $\C$~\cite{Kob26}.
+Over $\HH$ the endpoint is $N=2d^2-2d+1$.
+
+\begin{mainthm}\label{thm:E}
+Let $d\ge3$ and let $X$ be a tight simplex of $N=2d^2-2d+1$ points in $\HH P^{d-1}$ such that the group $\{g\in\Aut(\Herm_d(\HH)):gX=X\}$ is transitive on $X$.
+\begin{enumerate}
+\item[(i)] If $d=3$, then $X$ is congruent to the simplex of Proposition~\ref{prop:C}(1).
+\item[(ii)] If $d\ge4$, then $N$ has a prime divisor $p\le d$, and the subgroup fixing each element of the Jordan frame of $X$ is not transitive on $X$.
+\item[(iii)] $d$ is not one of $4,5,\dots,13$.
+\end{enumerate}
+In particular, for $4\le d\le13$, and for every $d\ge4$ such that all prime divisors of $2d^2-2d+1$ are larger than $d$, no tight simplex of $2d^2-2d+1$ points in $\HH P^{d-1}$ has a transitive symmetry group.
+\end{mainthm}
+
+For $d=4,5,6$ this is the case of a transitive symmetry group of a conjecture which Cohn, Kumar and Minton made on numerical evidence, namely that $\HH P^3$, $\HH P^4$, $\HH P^5$ have no tight simplices in certain ranges of $N$ containing the endpoint (see the remark after the proof in Section~\ref{sec:E}).
+The proof does not use a computer.
+Section~\ref{sec:E} also contains the corresponding statement for $\OO P^2$ (Proposition~\ref{prop:op2trans}) and restrictions on symmetries of prime order.
+Section~\ref{sec:singer} determines when the argument of Theorem~\ref{thm:D}, with one symmetry $s$ fixing the fiducial point, can work.
+
+The mechanism of Theorem~\ref{thm:D} is the octonionic analogue of a Weyl--Heisenberg covariant SIC in $\C^d$, an orbit of $G=\Z_d^2$ acting on $\Herm_d(\C)$ by its regular representation, with a fiducial point fixed by an element of the normaliser of $G$ (as in Zauner's conjecture).
 Lemma~\ref{lem:orbit} shows that the two sizes left open by the gap theorem, $D-d+1$ and $D$, are exactly the two extreme cases of this orbit construction: groups fixing a Jordan frame, and groups with $V^G=\R e$.
 
-All computations quoted below are reproduced by the scripts in the directory \texttt{code/} of the accompanying repository; the exact checks use integer and rational arithmetic only.
+All computations quoted below are reproduced by the scripts in the directory \texttt{code/} of the accompanying repository; the exact checks use integer, rational and modular arithmetic only.
 
 \section{Euclidean Jordan algebras}\label{sec:setup}
 
@@ -391,13 +410,203 @@ This step uses floating point to recognise the $8$ distinct values of the tensor
 The file \texttt{data/op2-27-points.csv} gives the same simplex (up to $F_4$) in the matrix model of $\Herm_3(\OO)$, found numerically from an explicit $G$ and $s$ in $F_4$; \texttt{code/check-data.py} verifies it to about $10^{-14}$.
 \end{remark}
 
+\section{Endpoint simplices with a transitive symmetry group}\label{sec:E}
+
+In this section $V=\Herm_d(\HH)$ with $d\ge3$, or $V=\Herm_3(\OO)$, and $X$ is a tight simplex of $N=D-d+1$ points; so $N=2d^2-2d+1=d^2+(d-1)^2$ for $\HH$ and $N=25$ for $\OO$.
+Let $(c_1,\dots,c_d)$ be the Jordan frame of $X$ (Theorem~\ref{thm:B}(iii)) and $V_{\rm off}=\bigoplus_{k<l}V_{kl}$.
+A \emph{symmetry} of $X$ is an element of $\Aut(X)=\{g\in\Aut(V):gX=X\}$, and $K\subseteq\Aut(X)$ denotes the subgroup of those symmetries which fix every $c_k$.
+Recall that $\Aut(\Herm_d(\HH))=\mathrm{Sp}(d)/\{\pm1\}$, acting by $x\mapsto qxq^*$.
+
+\begin{lemma}\label{lem:sym}
+\begin{enumerate}
+\item[(a)] $X$ is a basis of $\R e\oplus V_{\rm off}$. For $g\in\Aut(X)$ the number of points of $X$ fixed by $g$ is the trace of $g$ on $\R e\oplus V_{\rm off}$.
+\item[(b)] $\Aut(X)$ acts faithfully on $X$; in particular it is finite.
+\item[(c)] $K$ is normal in $\Aut(X)$, and $\Aut(X)/K$ is isomorphic to a subgroup of the symmetric group $S_d$.
+\item[(d)] If $\Aut(X)$ is transitive on $X$, the number of orbits of $K$ on $X$ divides both $N$ and $d!$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Theorem~\ref{thm:B}(iii), $\M\oplus\R e=\operatorname{span}\{c_k\}$, so $\operatorname{span}X=\M^\perp=\R e\oplus V_{\rm off}$. The points are linearly independent, and $g$ permutes this basis.
+(b) If $g$ fixes every point of $X$, it is the identity on $V_{\rm off}$. Let $x_{kl}\in V_{\rm off}$ be the matrix with entries $1$ in the positions $(k,l)$ and $(l,k)$ and $0$ elsewhere. Then $x_{kl}^2=c_k+c_l$, and as $d\ge3$ these elements span $\operatorname{span}\{c_k\}$. So $g$ is the identity on $V$.
+(c) The frame is unique, so $\Aut(X)$ permutes the $c_k$, with kernel $K$.
+(d) The orbits of the normal subgroup $K$ are permuted transitively by $\Aut(X)/K$. So they all have the same size, and their number divides $N$ and $|\Aut(X)/K|$, which divides $d!$.
+\end{proof}
+
+\subsection*{Frame-fixing groups}
+
+\begin{proposition}\label{prop:framefix}
+Let $V=\Herm_d(\HH)$, $d\ge3$. If $K$ is transitive on $X$, then $d=3$ and $X$ is congruent under $\Aut(V)$ to the simplex of Proposition~\ref{prop:C}(1).
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (an abelian regular subgroup).}
+Let $\widetilde K\subset\mathrm{Sp}(d)$ be the preimage of $K$. It consists of diagonal matrices, so $\widetilde K\subset\mathrm{Sp}(1)^d$. Let $H_k\subset\mathrm{Sp}(1)$ be its projection to the $k$-th factor; it is cyclic, dicyclic (including the quaternion group), or one of the binary polyhedral groups, of order $24$, $48$, $120$.
+The elements of $H_k$ of order prime to $30$ form a cyclic normal subgroup $B_k$: it is trivial in the polyhedral case, and otherwise it lies in the cyclic group $H_k$ or in the cyclic subgroup of index $2$ of $H_k$, whose complement consists of elements of order $4$.
+Hence $B=\widetilde K\cap\prod_kB_k$, the set of all elements of $\widetilde K$ of order prime to $30$, is an abelian normal subgroup; it contains the Sylow $p$-subgroups of $\widetilde K$ for all $p\ge7$.
+Let $S$ be a Sylow $5$-subgroup of $\widetilde K$. Its projections are finite subgroups of $\mathrm{Sp}(1)$ of odd order, hence cyclic, so $S$ is abelian. It commutes with $B$: in a factor where $H_k$ is polyhedral, $B_k=1$; in the other factors, elements of odd order lie in one cyclic group.
+So $A=BS$ is an abelian group whose order is the largest divisor of $|\widetilde K|$ prime to $6$. As $-1\notin A$, it embeds in $K$.
+
+The number $N=2d(d-1)+1$ is prime to $6$. For $x\in X$ we have $|K|=N|K_x|$, so, writing $n'$ for the largest divisor of $n$ prime to $6$, $|A|=N|K_x|'$. As $|A\cap K_x|$ is prime to $6$ and divides $|K_x|$, it is at most $|K_x|'$, and the orbit $Ax$ has at least $N$ points. So $A$ is transitive on $X$. Being abelian and faithful, it is regular, and $|A|=N$.
+
+\emph{Step 2 (the characters).}
+The projection of $A$ to the $k$-th factor is cyclic, so there are a unit $u_k\in\operatorname{Im}\HH$ and a character $\chi_k\in\widehat A$ such that $a\in A$ has the $k$-th entry $a_k=e^{u_k\theta_k}$ when $\chi_k(a)=e^{i\theta_k}$.
+On $V_{kl}\cong\HH$ ($k<l$) the element $a$ acts by $y\mapsto a_ky\cj{a_l}$. The map $J:y\mapsto u_kyu_l$ is an orthogonal involution of $\HH$ of trace $4\Re(u_k)\Re(u_l)=0$, so $\HH=P^+\oplus P^-$ orthogonally with $P^\varepsilon=\{y:u_ky=\varepsilon yu_l\}=\ker(J+\varepsilon)$ of dimension $2$. On $P^\varepsilon$, $a_ky\cj{a_l}=y\,e^{u_l(\varepsilon\theta_k-\theta_l)}$. So $A$ acts on $P^+\otimes\C$ by the characters $(\chi_k\cj{\chi_l})^{\pm1}$ and on $P^-\otimes\C$ by $(\chi_k\chi_l)^{\pm1}$.
+By Lemma~\ref{lem:sym}(a) and the regularity of $A$, $(\R e\oplus V_{\rm off})\otimes\C$ is the regular representation of $A$, so that
+\begin{equation}\label{eq:tile}
+\begin{gathered}\text{the $2d(d-1)$ characters $\chi_k^{\pm1}\chi_l^{\pm1}$ $(k<l)$ are exactly}\\ \text{the nontrivial characters of $A$, each once.}\end{gathered}
+\end{equation}
+
+\emph{Step 3 ($d\le3$).}
+Let $p=xx^*\in X$. By flatness $x=\frac1{\sqrt d}(x_1,\dots,x_d)$ with $|x_k|=1$, and the $(k,l)$ entry of $p$ is $y=\frac1dx_k\cj{x_l}$. By~\eqref{eq:tile} the characters on $P^+$ and $P^-$ are four different ones, each occurring once in $V$, so by Lemma~\ref{lem:orbit}(a) the components of $y$ in $P^+$ and $P^-$ have the same norm. This means $\ip y{Jy}=0$. With $v_k=\cj{x_k}u_kx_k$, a unit vector of $\operatorname{Im}\HH$,
+\[
+0=d^2\ip{y}{Jy}=\Re\big(x_l\cj{x_k}\,u_k\,x_k\cj{x_l}\,u_l\big)=\Re\big(v_k\,\cj{x_l}u_lx_l\big)=\Re(v_kv_l)=-\ip{v_k}{v_l}.
+\]
+So $v_1,\dots,v_d$ are orthonormal in $\operatorname{Im}\HH\cong\R^3$, and $d\le3$.
+
+\emph{Step 4 (uniqueness for $d=3$).}
+Now $|A|=13$. Fix a generator $a$ of $A$ and write $\chi_k(a)=e^{2\pi ig_k/13}$. By~\eqref{eq:tile} the residues $\pm g_k\pm g_l$ are the $12$ nonzero residues modulo $13$, once each. So the $g_k$ are nonzero and pairwise different up to sign. Replacing $a$ by a power we may assume that one of them is $\pm1$; let $\pm1,\pm g,\pm h$ with $2\le g<h\le6$ be the three classes. The six classes $g\pm1$, $h\pm1$, $h\pm g$ (up to sign) must be $1,\dots,6$.
+As $g+h\le11$, the class $1$ occurs only if $g=2$ or $h=g+1$. If $g=2$, the classes $1,3$ of $g\pm1$ exclude $h=3$ ($h-g=1$), $h=4$ ($h-1=3$) and $h=5$ ($h-g=3$); for $h=6$, $h-1=5=13-(g+h)$. If $h=g+1$, then $(g,h)=(4,5)$ gives $4$ twice ($h-1$ and $13-9$), $(5,6)$ gives $6$ twice ($g+1$ and $13-7$), and $(3,4)$ gives $2,4,3,5,1,6$.
+So the classes are $\pm1,\pm3,\pm4=\pm9$. Permuting the coordinates (an element of $\mathrm{Sp}(3)$) and changing the signs of $u_1,u_2,u_3$, we may assume $(g_1,g_2,g_3)=(1,3,9)$. Conjugating by $\operatorname{diag}(\cj{x_1},\cj{x_2},\cj{x_3})\in\mathrm{Sp}(3)$ we may assume $x_1=x_2=x_3=1$, and then $u_k=v_k$ is an orthonormal basis of $\operatorname{Im}\HH$. If it is negatively oriented, replace $a$ by $a^{-1}$ and $u_k$ by $-u_k$; this changes neither the $g_k$ nor $A$. Finally conjugation by $\operatorname{diag}(q,q,q)$ with $q\in\mathrm{Sp}(1)$ fixes the point spanned by $(1,1,1)$ and rotates $(u_1,u_2,u_3)$ to $(\mathbf i,\mathbf j,\mathbf k)$. Then $X=Ax$ is the simplex of Proposition~\ref{prop:C}(1).
+\end{proof}
+
+\subsection*{Symmetries of prime order}
+
+\begin{proposition}\label{prop:prime}
+Let $V=\Herm_d(\HH)$, $d\ge3$, and let $g\in\Aut(X)$ have prime order $p>d$. Then $g\in K$, $g$ fixes no point of $X$, and $p$ divides $N$. Put $u=N/p$. There are $g_1,\dots,g_d\in\Z_p$, not all $0$, such that
+\begin{equation}\label{eq:cover}
+\begin{gathered}\text{the $2d(d-1)$ residues $\pm g_k\pm g_l$ $(k<l)$ cover $0$ exactly $u-1$ times}\\ \text{and each nonzero residue exactly $u$ times.}\end{gathered}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+$S_d$ has no element of order $p>d$, so $g\in K$ by Lemma~\ref{lem:sym}(c). As $p$ is odd, $g$ has a lift $\operatorname{diag}(q_1,\dots,q_d)\in\mathrm{Sp}(1)^d$ of order $p$; write $q_k=e^{2\pi g_ku_k/p}$ with units $u_k\in\operatorname{Im}\HH$, $g_k\in\Z_p$, and $t_k=2\Re q_k=2\cos(2\pi g_k/p)$.
+As in Step~2 above, $g$ acts on $V_{kl}\otimes\C$ with eigenvalues $e^{2\pi i(\pm g_k\pm g_l)/p}$, hence with trace $t_kt_l$, and by Lemma~\ref{lem:sym}(a) it has $1+\sum_{k<l}t_kt_l$ fixed points on $X$.
+Suppose $g$ fixes a point $xx^*\in X$. Then $q_kx_k=x_k\lambda$ for all $k$, with one $\lambda\in\mathrm{Sp}(1)$. All $x_k\ne0$ by flatness, so $t_k=2\Re\lambda=:t$ for all $k$, where $t=2\cos(2\pi j/p)$ with $j\ne0$ because $g\ne1$. The number of fixed points is $1+\binom d2t^2=1+\binom d2\big(2+2\cos\frac{4\pi j}p\big)$. But $2\cos\frac{4\pi j}p$ has degree $\frac{p-1}2\ge2$ over $\mathbb{Q}$ (as $p>d\ge3$), a contradiction.
+So $g$, and likewise each of its powers $\neq1$, has no fixed point. Therefore $p\mid N$, and $(\R e\oplus V_{\rm off})\otimes\C$ is $u$ times the regular representation of $\langle g\rangle$. Removing the trivial character on $\R e$ gives~\eqref{eq:cover}.
+\end{proof}
+
+\begin{lemma}\label{lem:cover}
+For $(d,p)=(7,17),(9,29),(12,53)$ there are no $g_1,\dots,g_d\in\Z_p$ with~\eqref{eq:cover}.
+\end{lemma}
+
+\begin{proof}
+Suppose there are. For $r\in\Z_p$ let $M(r)$ be the number of pairs $(k,\pm)$ with $\pm g_k=r$. Then $M(r)=M(-r)\ge0$, $\sum_rM(r)=2d$, and $M(0)$ is even. Let $\zeta=e^{2\pi i/p}$ and $T(j)=\sum_rM(r)\zeta^{jr}=\sum_k(\zeta^{jg_k}+\zeta^{-jg_k})$. For $j\ne0$ the sum of $\zeta^{jy}$ over the multiset~\eqref{eq:cover} is $-1$, and so
+\begin{equation}\label{eq:T}
+T(j)^2=\sum_k(\zeta^{jg_k}+\zeta^{-jg_k})^2+2\sum_{k<l}\sum_{\pm,\pm}\zeta^{j(\pm g_k\pm g_l)}=T(2j)+2d-2\qquad(j\ne0).
+\end{equation}
+Also $T(-j)=T(j)$. We reduce modulo a prime ideal of $\Z[\zeta]$ above an odd prime $\ell\ne p$ and work in the residue field $\kappa$, keeping the notation; then
+\begin{equation}\label{eq:FT}
+T(\ell j)=T(j)^\ell,\qquad p\,M(r)=2d+\sum_{j\ne0}T(j)\zeta^{-jr}.
+\end{equation}
+We choose $\ell$ such that~\eqref{eq:T} becomes $T(2j)=T(j)^2$ or $T(2j)=T(j)^2-2$, i.e.\ $\ell\mid d-1$ or $\ell\mid d-2$.
+
+\emph{$(12,53)$, $\ell=11$.} Here $T(2j)=T(j)^2$, and $2^6=64\equiv11$, so $T(j)^{64}=T(11j)=T(j)^{11}$. Hence $T(j)=0$ or $T(j)^{53}=1$. The residue $2$ generates $\Z_{53}^\times$, so $11^{13}\equiv2^{78}\equiv2^{26}\equiv-1\pmod{53}$. This gives $T(j)^{11^{13}}=T(-j)=T(j)$; and $11^{13}-1\equiv-2$ is prime to $53$. So $T(j)\in\{0,1\}$, and by $T(2j)=T(j)^2$ all $T(j)$, $j\ne0$, have the same value $c\in\{0,1\}$. For $r\neq0$, \eqref{eq:FT} gives $53M(r)\equiv24-c$, i.e.\ $-2M(r)\equiv2-c\not\equiv0\pmod{11}$. So $M(r)\ge1$ for all $52$ nonzero $r$, but $\sum_rM(r)=24$, a contradiction.
+
+\emph{The other two cases.} Now $\ell\mid d-2$ and $T(2j)=T(j)^2-2$. Write $T(1)=w+w^{-1}$ with $w\ne0$ in an extension of $\kappa$. Then $T(2^i)=w^{2^i}+w^{-2^i}$ and $T(\ell^i)=w^{\ell^i}+w^{-\ell^i}$. Note that $y+y^{-1}=z+z^{-1}$ if and only if $y=z^{\pm1}$. We claim that $w^p=1$ or $w^3=1$.
+
+For $(7,17)$, $\ell=5$: $2^4\equiv-1$ gives $w^{16}=w^{\pm1}$, and $2^3\equiv5^2$ gives $w^8=w^{\pm25}$. So the order of $w$ divides $15$ or $17$, and it divides $17$ or $33$; hence it divides $17$ or $3$.
+For $(9,29)$, $\ell=7$: $2^{14}\equiv-1$ gives $w^{2^{14}}=w^{\pm1}$, and $2^{12}\equiv7$ gives $w^{4096}=w^{\pm7}$. So the order of $w$ divides $16383=3\cdot43\cdot127$ or $16385=5\cdot29\cdot113$, and it divides $4089=3\cdot29\cdot47$ or $4103=11\cdot373$; hence it divides $3$ or $29$.
+
+The powers of $\ell=5$ represent all of $\Z_{17}^\times$, and the powers of $2$ all of $\Z_{29}^\times$. So $w$ determines all $T(j)$, $j\ne0$: if $w^p=1$, then $w=\zeta^s$ for some $s\in\Z_p$ and $T(j)=\zeta^{sj}+\zeta^{-sj}$; if $w$ has order $3$, then $T(j)=-1$ for all $j\neq0$, as neither $2$ nor $\ell$ is divisible by $3$.
+
+If $T(j)=\zeta^{sj}+\zeta^{-sj}$, \eqref{eq:FT} gives $pM(r)\equiv2d-2\pmod\ell$ for all $r\ne\pm s$. For $d=7$ this is $2M(r)\equiv2$, so $M(r)\equiv1\pmod5$ and $M(r)\ge1$ for at least $15$ residues $r$, but $\sum_rM(r)=14$. For $d=9$ it is $M(r)\equiv2\pmod7$ for at least $27$ residues, but $\sum_rM(r)=18$.
+
+If $T(j)=-1$ for all $j\ne0$, then $pM(r)\equiv2d+1$ for $r\ne0$. For $d=9$ this is $M(r)\equiv5\pmod7$ for $28$ residues, impossible. For $d=7$ it is $M(r)\equiv0\pmod5$ for $r\ne0$, and $17M(0)\equiv14-16$, i.e.\ $M(0)\equiv4\pmod5$. As $M(0)$ is even and at most $14$, it is $4$ or $14$; it is not $14$, as the $g_k$ are not all $0$ by~\eqref{eq:cover}. So $M(0)=4$, the other values add up to $10$, and as $M(r)=M(-r)$ is a multiple of $5$, two of the $g_k$ are $0$ and the other five are $\pm s$ for one $s\neq0$. But then $0$ is covered at least $2\binom52=20$ times in~\eqref{eq:cover}, and not $u-1=4$ times.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Let $\Aut(X)$ be transitive on $X$ and let $r$ be the number of $K$-orbits. By Lemma~\ref{lem:sym}(d), $r$ divides $N$ and $d!$, so if every prime divisor of $N$ is larger than $d$, then $r=1$ and $K$ is transitive.
+For $d=3$ we have $N=13$, and (i) follows from Proposition~\ref{prop:framefix}. For $d\ge4$ the same proposition shows that $K$ is not transitive, hence that $N$ has a prime divisor $\le d$; this is (ii).
+For (iii), the values of $N$ are
+\[
+\begin{array}{c|cccccccccc}
+d&4&5&6&7&8&9&10&11&12&13\\ \hline
+N&5^2&41&61&5\cdot17&113&5\cdot29&181&13\cdot17&5\cdot53&313
+\end{array}
+\]
+For $d\ne7,9,12$ all prime divisors of $N$ are larger than $d$, and (ii) applies. For $d=7,9,12$ let $p=17,29,53$. If $\Aut(X)$ is transitive, $p$ divides its order, so by Cauchy's theorem it contains an element of order $p>d$. This contradicts Proposition~\ref{prop:prime} and Lemma~\ref{lem:cover}.
+\end{proof}
+
+For $d=7,9,12$ only the existence of an element of order $p$ was used, not transitivity: an endpoint simplex in $\HH P^{6}$, $\HH P^{8}$, $\HH P^{11}$ has no symmetry of order $17$, $29$, $53$, respectively.
+Lemma~\ref{lem:cover} is confirmed by exhaustive computer searches (\texttt{code/search-covers.cpp} and \texttt{code/check-transitive.py}), on which the proof does not depend.
+The method does not settle all $d$: for $d=22$, $p=37$, $u=25$ the elements $0,0,0,0,1,2,\dots,18$ satisfy~\eqref{eq:cover}. We have not examined the values $d\ge14$ for which $N$ has a prime divisor at most $d$; the first one is $d=14$, $N=5\cdot73$.
+
+\begin{remark}
+Cohn, Kumar and Minton conjecture, because their numerical searches did not find approximate solutions, that $\HH P^3$, $\HH P^4$ and $\HH P^5$ have no tight simplices of $N$ points for $22\le N\le28$, $29\le N\le45$ and $36\le N\le66$, respectively~\cite[Sec.~4.1 and part~(c) of Tables~4.2--4.4]{CKM16}.
+The endpoints $N=25,41,61$ lie in these ranges. Theorem~\ref{thm:E} proves this part of their conjecture only for simplices with a transitive symmetry group; without symmetry the existence at these $N$ remains open as far as we know.
+\end{remark}
+
+\begin{corollary}\label{cor:425}
+Let $X$ be a tight simplex of $25$ points in $\HH P^3$. Then $|\Aut(X)|=2^a3^b5^c$ with $c\le1$. If $g\in\Aut(X)$ has order $5$, then it lifts to $\operatorname{diag}(q_1,\dots,q_4)$ with $q_k=e^{2\pi g_ku_k/5}$, where up to order and signs $(g_k)=(0,0,1,2)$ or $(1,1,2,2)$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:prime} a prime $p>4$ dividing $|\Aut(X)|$ divides $25$. Let $P$ be a Sylow $5$-subgroup; $P\subseteq K$ by Lemma~\ref{lem:sym}(c). Elements of order $5$ have no fixed points, so no nontrivial element of $P$ has one, $P$ acts semiregularly and $|P|$ divides $25$. If $|P|=25$, then $P$ and $K$ are transitive, contrary to Proposition~\ref{prop:framefix}.
+Now let $g$ have order $5$, and let $n_0,n_1,n_2$ be the numbers of $g_k$ equal to $0,\pm1,\pm2$. In~\eqref{eq:cover}, $u=5$ and $0$ is covered $4\binom{n_0}2+2\binom{n_1}2+2\binom{n_2}2=4$ times. With $n_0+n_1+n_2=4$ this leaves $(n_0,n_1,n_2)=(2,1,1)$ and $(0,2,2)$. (Both satisfy~\eqref{eq:cover}.)
+\end{proof}
+
+\subsection*{The octonionic plane}
+
+\begin{proposition}\label{prop:op2trans}
+Let $X$ be a tight simplex of $25$ points in $\OO P^2$ with a transitive symmetry group. Then $X$ is a regular orbit of a subgroup $\Z_5^2$ of a maximal torus of $F_4$, which fixes each element of the Jordan frame of $X$.
+\end{proposition}
+
+\begin{proof}
+Let $P$ be a Sylow $5$-subgroup of the finite group $\Aut(X)$. Since $|X|=5^2$, $P$ is transitive on $X$. As $S_3$ has no element of order $5$, $P$ fixes each $c_k$. The group of automorphisms fixing each $c_k$ consists of the triples $(A,B,C)$ with~\eqref{eq:triality} and is isomorphic to $\mathrm{Spin}(8)$; each of the projections to $A$, $B$, $C$ is a double covering of $SO(8)$~\cite{Yok09}.
+A nonabelian irreducible complex representation of a $5$-group has dimension at least $5$, and a nontrivial irreducible representation of a group of odd order is not isomorphic to its complex conjugate. So a real representation of $P$ with nonabelian image has dimension at least $10$. Hence the image of $P$ in each of the three $8$-dimensional representations is abelian, and since $P$ is faithful on $V_{\rm off}$, $P$ is abelian. Being transitive and faithful, it is regular, and $|P|=25$.
+The image of $P$ in $SO(8)$ under $(A,B,C)\mapsto A$ is abelian of odd order, so $\R^8$ is an orthogonal sum of $P$-invariant planes on which $P$ acts by rotations and of the fixed space, which has even dimension. So the image lies in a maximal torus of $SO(8)$. The preimage of this torus is a maximal torus $\mathbb T$ of $\mathrm{Spin}(8)$, and of $F_4$, both groups having rank $4$; it contains $P$.
+
+It remains to exclude $P\cong\Z_{25}$. The weights of $\mathbb T$ on $V_{\rm off}\otimes\C$ are the $24$ short roots of $F_4$, in suitable coordinates $\pm e_i$ ($1\le i\le4$) and $\frac12(\pm e_1\pm e_2\pm e_3\pm e_4)$. Restriction of characters to $P$ is a homomorphism $\varphi$ from the lattice generated by them to $\widehat P=\Z/25$.
+As $(\R e\oplus V_{\rm off})\otimes\C$ is the regular representation of $P$, $\varphi$ maps the $24$ short roots bijectively to the nonzero elements of $\Z/25$. Put $a_i=\varphi(e_i)$ and $\sigma=\sum_ia_i^2$. As $2$ is invertible modulo $25$, we can compute modulo $25$
+\[
+\begin{aligned}
+\sum_{\rho}\varphi(\rho)^2&=2\sum_ia_i^2+\frac14\sum_{\varepsilon\in\{\pm1\}^4}\Big(\sum_i\varepsilon_ia_i\Big)^2=6\sigma,\\
+\sum_\rho\varphi(\rho)^4&=2\sum_ia_i^4+\frac1{16}\sum_{\varepsilon\in\{\pm1\}^4}\Big(\sum_i\varepsilon_ia_i\Big)^4=3\sigma^2,
+\end{aligned}
+\]
+because $\sum_\varepsilon(\sum_i\varepsilon_ia_i)^4=16\,(3\sigma^2-2\sum_ia_i^4)$.
+On the other hand $\sum_{y=1}^{24}y^2=4900\equiv0$, so $\sigma\equiv0$ and $\sum_\rho\varphi(\rho)^4\equiv0$. But $y^4\equiv0$ for $5\mid y$, and on the $20$ units $y^4$ takes the values $1,6,11,16,21$ four times each, so that $\sum_{y=1}^{24}y^4\equiv4\cdot55\equiv20\pmod{25}$, a contradiction.
+\end{proof}
+
+Proposition~\ref{prop:C}(2) shows that such simplices exist. We do not claim that they are all congruent.
+
+We could not find Theorem~\ref{thm:E} or Propositions~\ref{prop:framefix}, \ref{prop:prime} and~\ref{prop:op2trans} in the literature.
+
+\section{When one symmetry fixing the fiducial suffices}\label{sec:singer}
+
+In Theorem~\ref{thm:D} all components $p_\chi$, $\chi\ne1$, have the same norm because $s$ fixes $p$ and permutes the pairs $\{\chi,\chi^{-1}\}$ transitively. This can happen in very few algebras.
+
+\begin{proposition}\label{prop:singer}
+Let $V$ be a simple Euclidean Jordan algebra of rank $d\ge3$, let $G\subset\Aut(V)$ be a finite abelian group such that $V_\C$ is the regular representation of $G$, and let $p$ be a primitive idempotent. Suppose that a group $S\subset\Aut(V)$ normalises $G$, \emph{fixes $p$}, and permutes the pairs $\{\chi,\chi^{-1}\}$ of nontrivial characters of $G$ transitively. Then $Gp$ is a tight simplex of $D$ points, and $V$ is $\Herm_3(\C)$, $\Herm_8(\C)$ or $\Herm_3(\OO)$. If $S$ is cyclic, $V$ is $\Herm_3(\C)$ or $\Herm_3(\OO)$, and both occur.
+\end{proposition}
+
+For $V=\Herm_d(\C)$ this is known: it is a special case of the theorem of Zhu~\cite[Theorem~2]{Zhu15} that the only (quasi-)$2$-homogeneous SICs are the one in dimension $2$, the Hesse SIC in dimension $3$ and the Hoggar lines in dimension $8$; for the Hoggar lines, $G$ is the three-qubit Pauli group and $S$ the stabiliser of the fiducial point, of order $6048$~\cite[Sec.~3]{Zhu15} (the transitivity on the $63$ characters is checked in \texttt{code/check-transitive.py}).
+
+\begin{proof}
+$S$ fixes $p$ and permutes the $V_\chi$, so $\mu_\chi=\|p_\chi\|^2$ has one value $\mu$ for all $\chi\ne1$ (note $\mu_\chi=\mu_{\chi^{-1}}$), and $\mu\ne0$ since $p\notin\R e=V^G$. By Lemma~\ref{lem:orbit}, $Gp$ is a tight simplex of $|G|=D$ points.
+All nontrivial characters have the same order, so $G$ is elementary abelian and $D$ is a prime power. For $\Herm_d(\R)$, $D=\frac{d(d+1)}2$, and for $\Herm_d(\HH)$, $D=d(2d-1)$; for $d\ge3$ both are products of two coprime factors larger than $1$. So $V=\Herm_d(\C)$ or $V=\Herm_3(\OO)$. In the latter case $S=\langle s\rangle$ of Theorem~\ref{thm:D} is an example with $S$ cyclic.
+
+Let $V=\Herm_d(\C)$, so $Gp$ is a SIC. The group generated by $S$ and the inversion has two orbits on $\widehat G$, hence also two on $G$ (Brauer's permutation lemma). So $S$ is transitive on the pairs $\{g,g^{-1}\}$, $g\neq1$. As $G$ is regular on $Gp$ and $s(gp)=(sgs^{-1})p$ for $s\in S$, the group $GS$ is transitive on the unordered pairs of points of $Gp$. By Zhu's theorem $d=3$ or $d=8$.
+
+\emph{$d=8$ with $S$ cyclic is impossible.} Here $G\cong\Z_2^6$. Suppose some $g\in G$ is antiunitary, i.e.\ $g(x)=Ux^{\mathsf T}U^*$ with $U$ unitary. From $g^2=1$ we get $U\cj U=c$, a scalar, so $U=cU^{\mathsf T}$, $c=\pm1$, and the trace of $g$ on $V$ is $\Tr(U\cj U)=\pm8$, whereas it is $0$ in the regular representation. So $G\subset PU(8)$. The commutators of lifts to $U(8)$ define a bilinear form $\beta:G\times G\to\{\pm1\}$, which is alternating, preserved by $S$, and nondegenerate, since a lift of an element of the radical would be fixed by $G$ in $V_\C=\C^{8\times8}$ and hence be a scalar. If $S=\langle s\rangle$, the image $\bar s$ of $s$ in $GL_6(2)$ permutes the $63$ nonzero vectors in one cycle. So its eigenvalues are $\lambda^{2^i}$, $0\le i\le5$, with $\lambda$ of order $63$. As $\bar s$ preserves $\beta$, they are closed under inversion, and $63$ divides $2^i+1\le33$ for some $i$, a contradiction.
+
+\emph{$d=3$ with $S$ cyclic occurs.} Let $G\cong\Z_3^2$ be the image in $PU(3)$ of the Weyl--Heisenberg group, generated by $e_j\mapsto e_{j+1}$ and $e_j\mapsto\omega^je_j$, and let $p$ be the projection onto $(0,1,-1)$. For each $M\in SL_2(3)$ there is a unitary $U_M$ which normalises $G$ and induces $M$ on it. The parity operator $\Pi:e_j\mapsto e_{-j}$ inverts $G$, and so does $U_M\Pi U_M^*$. So $\Pi^{-1}U_M\Pi U_M^*$ centralises $G$ in $PU(3)$, which means that it is a scalar times an element $W$ of the Weyl--Heisenberg group. For $W'$ in this group, $W'\Pi W'^*$ is a scalar times $\Pi W'^{-2}$, and squaring is bijective on $G$; so after multiplying $U_M$ by a suitable $W'$, $U_M\Pi U_M^*$ is a scalar multiple of $\Pi$. The scalar is $1$ because $\Tr\Pi=1$. Therefore $U_M$ preserves the $(-1)$-eigenspace of $\Pi$, the line through $(0,1,-1)$, and fixes $p$. Complex conjugation also fixes $p$, and it induces on $G$ an element of determinant $-1$. So all of $GL_2(3)$ is induced on $G$ by automorphisms of $V$ fixing $p$; the elements of order $8$ permute the $8$ nonzero vectors of $\F_3^2$ in one cycle.
+\end{proof}
+
+The condition that $S$ fixes $p$ is essential. If $d$ is an odd prime and $G\cong\Z_d^2$ is the Weyl--Heisenberg group in $PU(d)$, the normaliser of $G$ is always transitive on the nontrivial characters, but in general it does not fix a fiducial point.
+In $\Herm_3(\C)$ a cyclic $S$ must contain an antiunitary: a unitary normalising $G$ induces an element of $SL_2(3)$; these have order $1,2,3,4$ or $6$, and since $-1$ is the only element of order $2$, they act on the four pairs $\pm v$ with order at most $3$, so not in one $4$-cycle.
+
+
 \section{Remarks}
 
 \emph{Scope.} The results concern the sizes $D-d+1$ and $D$ that remain after the gap theorem. Theorem~\ref{thm:B}(iii) reduces the existence question at $N=D-d+1$ to flat configurations, i.e.\ to a question about $N$ points in the affine space $\frac1de+V_{\rm off}$; for $\C$ this is the reformulation by complex Hadamard matrices of~\cite{Kob26}.
 Unlike the complex case, over $\HH$ tight simplices at the endpoint need not come from groups: least-squares searches from random starts (\texttt{code/check-theorem-b.py}) find $13$-point simplices in $\HH P^2$ other than Proposition~\ref{prop:C}(1), and they are flat, as they must be.
 Nothing here bears on the existence of projective planes of non-prime-power order.
 
-\emph{Computations.} The exact parts (Proposition~\ref{prop:C} and Proposition~\ref{prop:model}, Theorem~\ref{thm:D}) use integer or rational arithmetic; the numerical parts (Theorem~\ref{thm:B} consistency checks, the symmetry group, the data files) use double precision.
+\emph{Sizes below the endpoint.} For $F=\R,\C,\HH$, Gale duality (the Naimark complement) turns a tight simplex of $N>d+1$ points in $FP^{d-1}$ into one of $N$ points in $FP^{N-d-1}$~\cite[Sec.~2.5]{CKM16}, so the gap theorem can be applied to the dual. With $N=d+k$, $k\ge3$, there is no tight simplex of $N$ points in $FP^{d-1}$ if $m\binom k2-k+2\le d\le m\binom k2-1$: these are the inequalities $D'-k+2\le N<D'$ for the dual dimension $D'=k+m\binom k2$. Examples are $(d,N)=(5,8),(10,14),(11,15)$ over $\C$ and $(11,14),(22,26),(23,27)$ over $\HH$. This is an immediate combination of known results, and we do not claim it as new; in~\cite{FJM26} the complex gap theorem is stated, and the dual of Gerzon's bound is recalled, but we did not see the dual of the gap theorem written out there. There is no Gale duality for $\OO$~\cite[Sec.~2.5]{CKM16}.
+
+\emph{Computations.} The exact parts (Proposition~\ref{prop:C} and Proposition~\ref{prop:model}, Theorem~\ref{thm:D}) use integer or rational arithmetic; Theorem~\ref{thm:E} does not depend on a computation, and its combinatorial parts are checked independently by exhaustive search; the numerical parts (Theorem~\ref{thm:B} consistency checks, the symmetry group, the data files) use double precision.
 
 \begin{thebibliography}{99}
 
@@ -475,6 +684,16 @@ Linear Algebra Appl.\ 426 (2007) 619--635.
 F.~G.~A.~van den Berg,
 \emph{Why the second largest tight simplex does not occur: a proof of two conjectures of Cohn, Kumar and Minton},
 Zenodo (2026), doi:10.5281/zenodo.24657236 (version~3: record 24910517).
+
+\bibitem{Yok09}
+I.~Yokota,
+\emph{Exceptional Lie groups},
+arXiv:0902.0431 (2009).
+
+\bibitem{Zhu15}
+H.~Zhu,
+\emph{Super-symmetric informationally complete measurements},
+Ann.\ Physics 362 (2015) 311--326; arXiv:1412.1099.
 
 \end{thebibliography}
 
