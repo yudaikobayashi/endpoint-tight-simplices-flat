@@ -17,6 +17,14 @@ N ≤ D − d + 1 (van den Berg, Zenodo doi:10.5281/zenodo.24657236). This repos
   the orbit of the non-toral Z_3³ of F_4 through a fixed point of an element of order 13 of its
   normaliser. The points correspond to the words of the ternary simplex code [13, 3, 9], the
   fiducial has b³ = (4 + 3ω)/4563, and the symmetry group in F_4 is 3³:13 (order 351).
+  **This simplex was published first by B. Nasmith**, *From GF(27) to a tight 2-design in the
+  Cayley plane* ([BNasmith/gf27-tight-2-design](https://github.com/BNasmith/gf27-tight-2-design),
+  21 December 2026, some hours before this repository), with a proof by hand and a Lean
+  formalisation: the same group Z_3³, the same element of order 13, and the same fiducial up to
+  complex conjugation, z³ = (1 − 3ω)/4563. We learned of it after publishing. What we add is the
+  description by the ternary simplex code, the statement that the element of order 13 has
+  exactly three fixed points in OP², and the computation that the symmetry group is not larger
+  than 3³:13.
 - **Theorem E.** Tight simplices of N = 2d² − 2d + 1 points in HP^{d−1}, d ≥ 3, with a symmetry
   group that is transitive on the points. For d = 3 the only one, up to congruence, is the
   Z_13-orbit of Proposition C. For 4 ≤ d ≤ 13 there is none, and there is none for any d ≥ 4 such
@@ -32,13 +40,20 @@ The bound half of Theorem B(iv) is known over R and C (Fickus–Jasper–Mixon�
 arXiv:1703.05353, Sec. 5.1, Thm. 5; Sustik–Tropp–Dhillon–Heath 2007). For F = C, parts (i)–(iii)
 are Theorem 2 and Theorem A of [maximal-complex-etf-flat](https://github.com/yudaikobayashi/maximal-complex-etf-flat).
 The existence of tight simplices of 13 points in HP² and of 25 and 27 points in OP² was proved
-by Cohn, Kumar and Minton (arXiv:1308.3188) with computer-assisted arguments; we could not find
-explicit constructions, or Theorem B(iii) for H and O, in the literature.
+by Cohn, Kumar and Minton (arXiv:1308.3188) with computer-assisted arguments. For 27 points an
+explicit construction was given first by Nasmith (see Theorem D above); it was also published in a
+[blog post](https://github.com/itstorque/itstorque.github.io/tree/main/_blog_posts/2026_12_22_op2_tight_simplex)
+by the GitHub user itstorque on 22 December 2026, who had given an explicit simplex of 15 points in HP² on
+18 December. We could not find earlier explicit constructions for 13 points in HP² or 25 points in
+OP², or Theorem B(iii) for H and O, in the literature.
 
-Cohn, Kumar and Minton also conjecture, on numerical evidence, that there are no tight simplices of
-22–28 points in HP³, 29–45 points in HP⁴ and 36–66 points in HP⁵ (their Tables 4.2–4.4). Theorem E
-proves this at N = 25, 41, 61 only for simplices with a transitive symmetry group; the general case
-is not settled here. We could not find Theorem E in the literature. The complex case of the last
+Cohn, Kumar and Minton also conjectured, on numerical evidence, that there are no tight simplices of
+22–28 points in HP³, 29–45 points in HP⁴ and 36–66 points in HP⁵ (their Tables 4.2–4.4). **For 28
+points in HP³ this is false:** an explicit example with integer coordinates was published by
+itstorque in December 2026 ([blog post](https://github.com/itstorque/itstorque.github.io/tree/main/_blog_posts/2026_12_21_hp3_tight_simplex));
+we checked it in exact arithmetic (`code/check-hp3-28-points.py`). There are none of 26 or 27 points
+in HP³ (van den Berg). Theorem E excludes N = 25, 41, 61 only for simplices with a transitive symmetry
+group; the general case at these N is not settled here. We could not find Theorem E in the literature. The complex case of the last
 statement above (Herm_3(C) and Herm_8(C)) is due to Zhu (arXiv:1412.1099, Theorem 2).
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed. The results do not decide whether any projective plane of non-prime-power order exists.
@@ -59,6 +74,7 @@ statement above (Herm_3(C) and Herm_8(C)) is due to Zhu (arXiv:1412.1099, Theore
 | `check-theorem-b.py` | Theorem B: the basis identity in Herm_d(R, C, H) and Herm_3(O); identity (i) on least-squares tight simplices; flatness at the endpoint | numeric |
 | `check-transitive.py` | Theorem E and Sections 6, 7: factorisations and congruences used in the proof; the covering lemma for (d, p) = (9, 29), (12, 53) by periodic orbits over finite fields; no Z_25 for OP² (all 25⁴ cases); the stabilisers for the Hesse SIC and the Hoggar lines | exact; last item numeric |
 | `search-covers.cpp` | the covering lemma for (d, p) = (7, 17), (9, 29), (12, 53), and other small cases, by exhaustive search over all multisets | exact |
+| `check-hp3-28-points.py` | not our result: the tight simplex of 28 points in HP³ from the blog post cited above, all 378 squared overlaps = 2/9 | exact in Z[ζ_28] |
 | `check-data.py` | the files in `data/` in an independent octonion model; equivalence of the two 27-point coordinate sets under F_4 | numeric |
 
 The proof of Theorem E is by hand; `check-transitive.py` and `search-covers.cpp` are independent confirmations of its

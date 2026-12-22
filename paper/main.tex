@@ -47,7 +47,7 @@ We prove, uniformly in the Jordan-algebraic language, that every tight simplex w
 The proof is a commutator identity for the orthogonal complement of the span of the points.
 In particular every tight simplex of $13$ points in $\HH P^2$ and of $25$ points in $\OO P^2$ is flat.
 We give closed forms for such simplices, as orbits of $\Z_{13}$ and $\Z_5^2$, whose existence was previously known from computer-assisted proofs of Cohn, Kumar and Minton.
-We also give an explicit tight simplex of $27$ points in $\OO P^2$ (a tight projective $2$-design): it is the orbit of the non-toral subgroup $\Z_3^3$ of $F_4$ through a fixed point of an element of order $13$ of its normaliser, its points correspond to the words of the ternary simplex code $[13,3,9]$, and its symmetry group contains $3^3{:}13$.
+We also describe an explicit tight simplex of $27$ points in $\OO P^2$ (a tight projective $2$-design), which was constructed first by Nasmith (2026): it is the orbit of the non-toral subgroup $\Z_3^3$ of $F_4$ through a fixed point of an element of order $13$ of its normaliser, its points correspond to the words of the ternary simplex code $[13,3,9]$, and its symmetry group contains $3^3{:}13$.
 Finally we study endpoint simplices with a transitive symmetry group. In $\HH P^2$ the $\Z_{13}$-orbit is the only one up to congruence; in $\HH P^{d-1}$ there is none for $4\le d\le13$, nor for any $d\ge4$ such that all prime divisors of $N=2d^2-2d+1$ are larger than $d$.
 \end{abstract}
 
@@ -100,6 +100,7 @@ By (iii), every tight simplex of $13$ points in $\HH P^2$, of $25$ points in $\O
 
 The second aim is explicit constructions.
 CKM write that algebraic constructions of their simplices seem out of reach, and Nasmith~\cite[Sec.~1]{Nas22} notes that the tight $2$-design in $\OO P^2$ has been proven to exist without an explicit construction.
+After the first version of this note was published we learned that Nasmith~\cite{Nas26} had constructed the simplex of $27$ points of Theorem~\ref{thm:D} before us, starting from the field $\mathrm{GF}(27)$; and that explicit simplices of $15$ points in $\HH P^2$ and $28$ points in $\HH P^3$ were given in~\cite{Its26}.
 Theorem~\ref{thm:B} says where to look at $N=D-d+1$: flat points.
 A finite abelian group of automorphisms fixing a Jordan frame then gives closed forms (Lemma~\ref{lem:orbit}).
 
@@ -127,6 +128,10 @@ where $\omega=e^{2\pi i/3}$, $c(x)=(c_k(x))_k$ runs over the ternary simplex cod
 The three choices of the cube root are permuted by an automorphism.
 \end{mainthm}
 
+This simplex is due to Nasmith~\cite{Nas26}, who published it, with a proof by hand and a formalisation in Lean, some hours before the first version of this note.
+The group $\Z_3^3$ and the element of order $13$ are the same, and the fiducial in~\cite{Nas26}, with $z^3=\frac{1-3\omega}{4563}$, is the complex conjugate of ours, since $\overline{1-3\omega}=4+3\omega$.
+What we add is the description by the simplex code, the statement that $s$ has exactly three fixed points in $\OO P^2$, and the computation in Section~\ref{sec:D} that the symmetry group is not larger than $3^3{:}13$.
+
 The third aim is the question which endpoint simplices in $\HH P^{d-1}$ have a symmetry group that is transitive on their points, as the Singer difference sets give for infinitely many $d$ over $\C$~\cite{Kob26}.
 Over $\HH$ the endpoint is $N=2d^2-2d+1$.
 
@@ -140,7 +145,7 @@ Let $d\ge3$ and let $X$ be a tight simplex of $N=2d^2-2d+1$ points in $\HH P^{d-
 In particular, for $4\le d\le13$, and for every $d\ge4$ such that all prime divisors of $2d^2-2d+1$ are larger than $d$, no tight simplex of $2d^2-2d+1$ points in $\HH P^{d-1}$ has a transitive symmetry group.
 \end{mainthm}
 
-For $d=4,5,6$ this is the case of a transitive symmetry group of a conjecture which Cohn, Kumar and Minton made on numerical evidence, namely that $\HH P^3$, $\HH P^4$, $\HH P^5$ have no tight simplices in certain ranges of $N$ containing the endpoint (see the remark after the proof in Section~\ref{sec:E}).
+For $d=4,5,6$ this is the case of a transitive symmetry group of a conjecture which Cohn, Kumar and Minton made on numerical evidence, namely that $\HH P^3$, $\HH P^4$, $\HH P^5$ have no tight simplices in certain ranges of $N$ containing the endpoint (see the remark after the proof in Section~\ref{sec:E}; the conjecture is false for $28$ points in $\HH P^3$, which is not an endpoint).
 The proof does not use a computer.
 Section~\ref{sec:E} also contains the corresponding statement for $\OO P^2$ (Proposition~\ref{prop:op2trans}) and restrictions on symmetries of prime order.
 Section~\ref{sec:singer} determines when the argument of Theorem~\ref{thm:D}, with one symmetry $s$ fixing the fiducial point, can work.
@@ -533,7 +538,8 @@ Lemma~\ref{lem:cover} is confirmed by exhaustive computer searches (\texttt{code
 The method does not settle all $d$: for $d=22$, $p=37$, $u=25$ the elements $0,0,0,0,1,2,\dots,18$ satisfy~\eqref{eq:cover}. We have not examined the values $d\ge14$ for which $N$ has a prime divisor at most $d$; the first one is $d=14$, $N=5\cdot73$.
 
 \begin{remark}
-Cohn, Kumar and Minton conjecture, because their numerical searches did not find approximate solutions, that $\HH P^3$, $\HH P^4$ and $\HH P^5$ have no tight simplices of $N$ points for $22\le N\le28$, $29\le N\le45$ and $36\le N\le66$, respectively~\cite[Sec.~4.1 and part~(c) of Tables~4.2--4.4]{CKM16}.
+Cohn, Kumar and Minton conjectured, because their numerical searches did not find approximate solutions, that $\HH P^3$, $\HH P^4$ and $\HH P^5$ have no tight simplices of $N$ points for $22\le N\le28$, $29\le N\le45$ and $36\le N\le66$, respectively~\cite[Sec.~4.1 and part~(c) of Tables~4.2--4.4]{CKM16}.
+For $N=28$ in $\HH P^3$ this is false: an explicit example with integer quaternion coordinates is given in~\cite{Its26}, and we checked it in exact arithmetic (\texttt{code/check-hp3-28-points.py}). For $N=26,27$ in $\HH P^3$ it is true by~\cite{vdB26}.
 The endpoints $N=25,41,61$ lie in these ranges. Theorem~\ref{thm:E} proves this part of their conjecture only for simplices with a transitive symmetry group; without symmetry the existence at these $N$ remains open as far as we know.
 \end{remark}
 
@@ -660,6 +666,11 @@ R.~L.~Griess, Jr.,
 \emph{Elementary abelian $p$-subgroups of algebraic groups},
 Geom.\ Dedicata 39 (1991) 253--305.
 
+\bibitem{Its26}
+itstorque (GitHub user name),
+\emph{An explicit $15$-point tight simplex in $\HH P^2$} and \emph{A $28$-point tight simplex in $\HH P^3$},
+blog posts, December 2026, \url{https://github.com/itstorque/itstorque.github.io} (directory \texttt{\_blog\_posts}).
+
 \bibitem{JvNW34}
 P.~Jordan, J.~von Neumann, E.~Wigner,
 \emph{On an algebraic generalization of the quantum mechanical formalism},
@@ -674,6 +685,11 @@ Y.~Kobayashi,
 B.~Nasmith,
 \emph{Octonions and the two strictly projective tight $5$-designs},
 Algebr.\ Comb.\ 5 (2022) 401--411; arXiv:2007.15163.
+
+\bibitem{Nas26}
+B.~Nasmith,
+\emph{From $\mathrm{GF}(27)$ to a tight $2$-design in the Cayley plane},
+21 December 2026, \url{https://github.com/BNasmith/gf27-tight-2-design}.
 
 \bibitem{STDH07}
 M.~A.~Sustik, J.~A.~Tropp, I.~S.~Dhillon, R.~W.~Heath, Jr.,
