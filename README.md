@@ -24,7 +24,7 @@ N ≤ D − d + 1 (van den Berg, Zenodo doi:10.5281/zenodo.24657236). This repos
   complex conjugation, z³ = (1 − 3ω)/4563. We learned of it after publishing. What we add is the
   description by the ternary simplex code, the statement that the element of order 13 has
   exactly three fixed points in OP², and the computation that the symmetry group is not larger
-  than 3³:13.
+  than 3³:13. Our proof uses an exact computer check, Nasmith's does not.
 - **Theorem E.** Tight simplices of N = 2d² − 2d + 1 points in HP^{d−1}, d ≥ 3, with a symmetry
   group that is transitive on the points. For d = 3 the only one, up to congruence, is the
   Z_13-orbit of Proposition C. For 4 ≤ d ≤ 13 there is none, and there is none for any d ≥ 4 such
@@ -51,7 +51,8 @@ Cohn, Kumar and Minton also conjectured, on numerical evidence, that there are n
 22–28 points in HP³, 29–45 points in HP⁴ and 36–66 points in HP⁵ (their Tables 4.2–4.4). **For 28
 points in HP³ this is false:** an explicit example with integer coordinates was published by
 itstorque in December 2026 ([blog post](https://github.com/itstorque/itstorque.github.io/tree/main/_blog_posts/2026_12_21_hp3_tight_simplex));
-we checked it in exact arithmetic (`code/check-hp3-28-points.py`). There are none of 26 or 27 points
+we checked it in exact arithmetic (`code/check-hp3-28-points.py`), and a short proof without a computer is in
+[quaternionic-simplices-fano-planes](https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes). There are none of 26 or 27 points
 in HP³ (van den Berg). Theorem E excludes N = 25, 41, 61 only for simplices with a transitive symmetry
 group; the general case at these N is not settled here. We could not find Theorem E in the literature. The complex case of the last
 statement above (Herm_3(C) and Herm_8(C)) is due to Zhu (arXiv:1412.1099, Theorem 2).
