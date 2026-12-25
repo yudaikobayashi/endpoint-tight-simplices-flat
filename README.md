@@ -16,7 +16,8 @@ N ≤ D − d + 1 (van den Berg, Zenodo doi:10.5281/zenodo.24657236). This repos
 - **Theorem D.** An explicit tight simplex of 27 points in OP² (a tight projective 2-design):
   the orbit of the non-toral Z_3³ of F_4 through a fixed point of an element of order 13 of its
   normaliser. The points correspond to the words of the ternary simplex code [13, 3, 9], the
-  fiducial has b³ = (4 + 3ω)/4563, and the symmetry group in F_4 is 3³:13 (order 351).
+  fiducial has b³ = (4 + 3ω)/4563, and the symmetry group in F_4 is exactly 3³:13
+  (order 351); that this group acts is already in Nasmith.
   **This simplex was published first by B. Nasmith**, *From GF(27) to a tight 2-design in the
   Cayley plane* ([BNasmith/gf27-tight-2-design](https://github.com/BNasmith/gf27-tight-2-design),
   21 December 2026, some hours before this repository), with a proof by hand and a Lean
@@ -44,8 +45,8 @@ by Cohn, Kumar and Minton (arXiv:1308.3188) with computer-assisted arguments. Fo
 explicit construction was given first by Nasmith (see Theorem D above); it was also published in a
 [blog post](https://github.com/itstorque/itstorque.github.io/tree/main/_blog_posts/2026_12_22_op2_tight_simplex)
 by the GitHub user itstorque on 22 December 2026, who had given an explicit simplex of 15 points in HP² on
-18 December. We could not find earlier explicit constructions for 13 points in HP² or 25 points in
-OP², or Theorem B(iii) for H and O, in the literature.
+18 December. We did not find earlier explicit constructions for 13 points in HP² or 25 points in
+OP², or Theorem B(iii) for H and O, in the literature we searched (not MathSciNet, zbMATH or Google Scholar).
 
 Cohn, Kumar and Minton also conjectured, on numerical evidence, that there are no tight simplices of
 22–28 points in HP³, 29–45 points in HP⁴ and 36–66 points in HP⁵ (their Tables 4.2–4.4). **For 28
@@ -54,7 +55,7 @@ itstorque in December 2026 ([blog post](https://github.com/itstorque/itstorque.g
 we checked it in exact arithmetic (`code/check-hp3-28-points.py`), and a short proof without a computer is in
 [quaternionic-simplices-fano-planes](https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes). There are none of 26 or 27 points
 in HP³ (van den Berg). Theorem E excludes N = 25, 41, 61 only for simplices with a transitive symmetry
-group; the general case at these N is not settled here. We could not find Theorem E in the literature. The complex case of the last
+group; the general case at these N is not settled here. We did not find Theorem E in the literature we searched. The complex case of the last
 statement above (Herm_3(C) and Herm_8(C)) is due to Zhu (arXiv:1412.1099, Theorem 2).
 
 > Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed. The results do not decide whether any projective plane of non-prime-power order exists.
